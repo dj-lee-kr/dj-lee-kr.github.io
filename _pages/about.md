@@ -80,4 +80,4 @@ For research inquiries or collaboration opportunities, please feel free to conta
   </section>
 </div>
 
-<script src="{{ '/assets/js/publication-formatting.js' | relative_url }}?v=6"></script>
+{% include_relative publication/_format-list.liquid %}

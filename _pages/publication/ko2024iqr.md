@@ -4,6 +4,7 @@ title: IQR 정규화를 이용한 SSD 기반 도로장애물 탐지 모델 경�
 permalink: /publications/ko2024iqr/
 nav: false
 tag: IEIE
+contribution: 공동 1저자
 authors: 고준하<sup>*</sup>, <em>이동준</em><sup>*</sup>, 최다훈<sup>*</sup>, 구광현, 김현
 venue: <em>2024년도 대한전자공학회 하계종합학술대회</em>, Jun 2024
 resources:

@@ -1,0 +1,10 @@
+<div hidden>
+  {% for paper in site.pages %}
+    {% if paper.contribution %}
+      <template data-credit-for="{{ paper.permalink | split: '/' | last }}">
+        <small class="author-credit">* {{ paper.contribution }}</small>
+      </template>
+    {% endif %}
+  {% endfor %}
+</div>
+<script src="{{ '/assets/js/publication-formatting.js' | relative_url }}?v=7"></script>

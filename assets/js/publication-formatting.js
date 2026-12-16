@@ -40,6 +40,12 @@ document.querySelectorAll(".publications .author").forEach((element) => {
   });
 });
 
+// Reuse the contribution note from the paper's detail page next to its starred authors.
+document.querySelectorAll("template[data-credit-for]").forEach((template) => {
+  const authors = document.getElementById(template.dataset.creditFor)?.querySelector(".author");
+  if (authors) authors.append(template.content.cloneNode(true));
+});
+
 const publicationResources = {
   ko2024iqr: [
     { label: "Poster", href: "/assets/pdf/publications/ko2024iqr-slides.pdf" },

@@ -4,6 +4,7 @@ title: "AUTO-Accel: A SW/HW Co-Design Framework with Adaptive Unified Buffer Map
 permalink: /publications/ko2026autoaccel/
 nav: false
 tag: JRTIP
+contribution: Co-first authors
 authors: Junha Ko<sup>*</sup>, <em>Dongjun Lee</em><sup>*</sup>, Youngchan Kim, and Hyun Kim
 venue: <em>Journal of Real-Time Image Processing</em>, vol. 23, article 7, 2026 · Published online November 13, 2025
 resources:

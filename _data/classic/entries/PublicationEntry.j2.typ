@@ -4,9 +4,13 @@
   #v(6pt)
   #metadata[{{ entry.date_and_location_column }}#{sep}#text(size: 8.65pt)[{{ entry.journal }}]]
   #v(6pt)
-  {{ entry.authors | join(", ") }}
+  {% set shared = entry.co_first_authors | default(0) | int %}
+  {% for author in entry.authors %}{{ author }}{% if loop.index <= shared %}\*{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}
+  {% if shared %}
+  #h(6pt) #metadata[\* {{ "공동 1저자" if "이동준" in entry.authors | join else "Co-first authors" }}]
+  {% endif %}
   {% if entry.summary %}
-
+  #v(6.2pt)
   #text(size: 9.3pt)[{{ entry.summary }}]
   {% endif %}
   {% if entry.doi %}

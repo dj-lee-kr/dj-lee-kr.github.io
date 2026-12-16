@@ -15,4 +15,4 @@ nav_order: 4
 
 </div>
 
-<script src="{{ '/assets/js/publication-formatting.js' | relative_url }}?v=6"></script>
+{% include_relative publication/_format-list.liquid %}

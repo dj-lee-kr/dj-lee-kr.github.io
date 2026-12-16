@@ -64,7 +64,17 @@ cv_pdf: /assets/rendercv/rendercv_output/Dongjun_Lee_CV.pdf
                   {% if item.date or item.start_date %}<p class="cv-venue">{{ item.location }}</p>{% endif %}
                 {% endif %}
                 {% if item.authors %}
-                  <p class="cv-authors">{{ item.authors | join: ", " | replace: "**", "*" | markdownify | remove: '<p>' | remove: '</p>' }}</p>
+                  {% assign shared = item.co_first_authors | default: 0 | plus: 0 %}
+                  <p class="cv-authors">
+                    {%- for author in item.authors -%}
+                      {{- author | replace: "**", "*" | markdownify | strip | remove: '<p>' | remove: '</p>' -}}
+                      {%- if forloop.index <= shared -%}<sup>*</sup>{%- endif -%}
+                      {%- unless forloop.last -%}, {% endunless %}
+                    {%- endfor -%}
+                    {% if item.co_first_authors %}
+                      <small class="author-credit">* {% if item.authors contains "**이동준**" %}공동 1저자{% else %}Co-first authors{% endif %}</small>
+                    {% endif %}
+                  </p>
                   <p class="cv-venue"><em>{{ item.journal }}</em></p>
                 {% endif %}
                 {% if item.summary %}<p>{{ item.summary }}</p>{% endif %}

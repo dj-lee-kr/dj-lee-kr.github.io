@@ -76,10 +76,11 @@ cv:
 
       - title: "AUTO-Accel: A SW/HW Co-Design Framework with Adaptive Unified Buffer Mapping and Power-of-Two Quantization for FPGA-Based Object Detection Accelerators"
         authors: [Junha Ko, "**Dongjun Lee**", Youngchan Kim, Hyun Kim]
+        co_first_authors: "2"
         journal: "Journal of Real-Time Image Processing, vol. 23, article 7"
         doi: 10.1007/s11554-025-01796-7
         date: 2026
-        summary: Junha Ko and Dongjun Lee contributed equally. Published online on November 13, 2025.
+        summary: Published online on November 13, 2025.
 
     International Conference Publications:
       - title: "Toward Efficient Deployment of Mixture of Experts Models: Quantization and Compression Analysis"
@@ -113,6 +114,7 @@ cv:
 
       - title: IQR 정규화를 이용한 SSD 기반 도로장애물 탐지 모델 경량화 방법
         authors: [고준하, "**이동준**", 최다훈, 구광현, 김현]
+        co_first_authors: "3"
         journal: "2024년도 대한전자공학회 하계종합학술대회, pp. 2427–2429"
         date: 2024-06
 
