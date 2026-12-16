@@ -628,6 +628,24 @@ html[data-theme="dark"] .navbar .navbar-brand {
 }
 
 /* CV */
+@font-face {
+  font-family: "Pretendard";
+  src: url("../fonts/pretendard/Pretendard-Light.subset.woff2") format("woff2");
+  font-weight: 300;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Pretendard";
+  src: url("../fonts/pretendard/Pretendard-Regular.subset.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+.post:has(.academic-cv) {
+  font-family: "Pretendard", sans-serif;
+}
+
 .academic-cv section {
   scroll-margin-top: 5rem;
   word-break: keep-all;
@@ -706,7 +724,7 @@ body .academic-cv section > h2 {
 
 .cv-skills {
   display: grid;
-  grid-template-columns: minmax(10rem, 14rem) minmax(0, 1fr);
+  grid-template-columns: var(--content-tag-width) minmax(0, 1fr);
   gap: 0.65rem 1.25rem;
 }
 
