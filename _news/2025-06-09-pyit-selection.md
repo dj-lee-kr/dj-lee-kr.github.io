@@ -5,7 +5,7 @@ date: 2025-06-09
 permalink: /news/2025-pyit-selection/
 inline: false
 tag: Project
-summary: Our team studied how to predict which experts a language model will use and load their weights ahead of time.
+summary: Selected for the 2025 Promising Young Investigator Teams (PYIT) research support program at SeoulTech☺️
 related_posts: false
 facts:
   Role: Co-researcher

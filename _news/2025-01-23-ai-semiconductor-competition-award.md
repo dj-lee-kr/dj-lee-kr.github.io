@@ -5,7 +5,7 @@ date: 2025-01-23
 permalink: /news/2024-ai-semiconductor-competition-award/
 inline: false
 tag: Award
-summary: Team Bitracers received the SeoulTech President’s Award for an FPGA accelerator for real-time deepfake detection.
+summary: Received the Excellence Award (President's Award) at the 2024 AI Semiconductor Idea/Design Competition🏆
 related_posts: false
 figures:
   - image: bitracers.jpg

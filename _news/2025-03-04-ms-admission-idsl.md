@@ -5,7 +5,7 @@ date: 2025-03-04
 permalink: /news/2025-ms-admission-idsl/
 inline: false
 tag: Education
-summary: I continued my research at IDSL, moving from FPGA-based object detection to efficient language model inference.
+summary: Started the master's program at SeoulTech and joined the Intelligent Digital Systems Design Laboratory (IDSL).
 related_posts: false
 facts:
   Program: M.S. in Electrical and Information Engineering

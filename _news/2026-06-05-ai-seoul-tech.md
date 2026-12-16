@@ -5,7 +5,7 @@ date: 2026-06-05
 permalink: /news/2026-ai-seoul-tech/
 inline: false
 tag: Scholarship
-summary: The Seoul Future Foundation is supporting my research on language model compression and FPGA acceleration.
+summary: Selected as a master's researcher for the 2026 AI Seoul Tech Research Support Program supported by the Seoul Future Foundation🥳
 related_posts: false
 facts:
   Organization: Seoul Future Foundation

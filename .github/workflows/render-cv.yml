@@ -6,6 +6,9 @@ on:
       - master
     paths:
       - "_data/cv.yml"
+      - "_data/classic/**"
+      - "_data/fonts/**"
+      - "assets/img/dongjun_profile_nobg.png"
       - "assets/rendercv/design.yaml"
       - "assets/rendercv/locale.yaml"
       - "assets/rendercv/settings.yaml"
@@ -26,7 +29,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y fonts-noto-cjk
-          pip install -r requirements.txt
+          pip install -r requirements.txt "PyMuPDF>=1.27,<2"
       - name: RenderCV
         run: |
           cv_file=$(find _data  -maxdepth 1 -type f \( -name "cv.yaml" -o -name "cv.yml" \))
@@ -47,11 +50,25 @@ jobs:
           rendercv render "$cv_file" --settings "$settings" \
             --design "$rendercv_dir/design.yaml" --locale-catalog "$rendercv_dir/locale.yaml"
           rm assets/rendercv/rendercv_output/*.typ
+      - name: Optimize the embedded profile photo for download
+        working-directory: assets/rendercv/rendercv_output
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import pymupdf
+
+          for path in Path.cwd().glob("*.pdf"):
+              with pymupdf.open(path) as doc:
+                  doc.rewrite_images(dpi_threshold=500, dpi_target=400, quality=90)
+                  output = doc.tobytes(garbage=4, deflate=True, no_new_id=True)
+              if len(output) < path.stat().st_size:
+                  path.write_bytes(output)
+          PY
       - name: Upload rendercv_output as an artifact
         uses: actions/upload-artifact@v4
         with:
           name: RenderCV Output
-          path: assets/rendercv/rendercv_output
+          path: assets/rendercv/rendercv_output/*.pdf
       - name: Push the changes
         run: |
           git config --global user.name "${{ github.actor }}"

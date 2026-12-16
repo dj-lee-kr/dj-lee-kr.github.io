@@ -1,17 +1,14 @@
 cv:
   name: Dongjun Lee
+  photo: ../assets/img/dongjun_profile_nobg.png
   headline: M.S. Student in Electrical and Information Engineering
   location: Seoul, Korea
   email: dj.lee@seoultech.ac.kr
   website: https://dj-lee-kr.github.io/
 
-  social_networks:
-    - network: GitHub
-      username: dj-lee-kr
-
   custom_connections:
     - placeholder: Notion
-      url: https://url.kr/vcj17l/
+      url: https://fourth-moss-032.notion.site/
       fontawesome_icon: note-sticky
     - placeholder: IDSL
       url: https://idsl.seoultech.ac.kr/
@@ -64,26 +61,10 @@ cv:
           - Evaluated how changes in precision affected computation, memory use, and energy efficiency on edge devices.
 
     Technical Skills:
-      - label: Programming and frameworks
-        details: Python, Verilog HDL, PyTorch, Hugging Face Transformers
-      - label: Model architectures
-        details: CNNs, Transformers, large language models, MoE models, vision-language models
-      - label: Compression
-        details: Post-training quantization (PTQ), vector and mixed-precision quantization, GPTQ
-      - label: Optimization
-        details: LoRA, Hadamard rotation, hardware optimization for quantized inference
-      - label: Hardware design
-        details: RTL design, FPGA prototyping, digital system design, logic synthesis
-      - label: Hardware evaluation
-        details: Area, power, energy efficiency, and throughput analysis
-      - label: EDA tools
-        details: Synopsys Design Compiler, Synopsys VCS, Xilinx Vivado
-      - label: Deployment and evaluation
-        details: ONNX, TensorRT, LM Evaluation Harness, perplexity and zero-shot evaluation
-      - label: GPU computing
-        details: CUDA, multi-GPU inference, GPU profiling
-      - label: Development
-        details: Linux, Git, VS Code, SSH
+      - label: Software
+        details: Python, PyTorch, Hugging Face Transformers, CUDA, ONNX, TensorRT
+      - label: Hardware
+        details: Verilog HDL, FPGA prototyping, Vivado, Synopsys Design Compiler, VCS
 
     International Journal Publications:
       - title: "Towards Efficient Language Giants: A Comprehensive Survey on Structural Optimizations and Compression Techniques for Large Language Models"
@@ -189,10 +170,10 @@ cv:
           - Maintained the laboratory website, publication records, research news, and digital archives.
           - Managed research presentations on YouTube and coordinated LinkedIn posts with journal publications and conference presentations.
 
-      - name: SeoulTech Running Club (STRC)
+      - name: SeoulTech Running Crew (STRC)
         start_date: 2022-02
         end_date: 2024-02
-        summary: Participated in group runs and club training sessions.
+        summary: Participated in group runs and training sessions.
 
     Awards and Honors:
       - name: Outstanding On-site Poster Award, Undergraduate Poster Session

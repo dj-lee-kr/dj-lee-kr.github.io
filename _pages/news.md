@@ -15,7 +15,7 @@ nav_order: 2
         <span class="news-index-tag">{{ item.tag }}</span>
 
         <div class="news-index-content">
-          <p class="news-index-summary">{{ item.title }}</p>
+          <p class="news-index-summary">{{ item.summary | default: item.title }}</p>
           <time datetime="{{ item.date | date_to_xmlschema }}">{{ item.date | date: "%b %-d, %Y" }}</time>
         </div>
       </a>
