@@ -1,25 +1,31 @@
 ---
 layout: page
-title: Received the On-site Outstanding Poster Award at KCS 2025
+title: Outstanding On-site Poster Award at KCS 2025
 date: 2025-02-14
 permalink: /news/2025-kcs-outstanding-poster-award/
 inline: false
 tag: Award
-summary: Received the On-site Outstanding Poster Award at the 32nd Korean Conference on Semiconductors (KCS 2025)🏆
+summary: My undergraduate poster showed how keeping outlier weights at full precision improved a 4-bit object detector.
 related_posts: false
+figure:
+  image: kcs-poster.jpg
+  width: 760
+  height: 1075
+  link: /assets/pdf/publications/lee2025mobilenet-slides.pdf
+  alt: Open the KCS 2025 poster on interquartile range-based outlier detection (PDF).
+  source: KCS 2025 poster (PDF)
+  caption: Joint work with Seungil Lee and Hyun Kim.
+related:
+  Read the KCS paper: /publications/lee2025mobilenet/
 ---
 
-<div class="content-detail-tag news-detail-tag">{{ page.tag }}</div>
-<div class="content-detail-meta news-detail-date">
-  <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%b %d, %Y" }}</time>
-</div>
+{% capture story %}
 
-<div class="content-detail-content news-detail-content" markdown="1">
+I received the **Outstanding On-site Poster Award (현장우수포스터상)** in the undergraduate poster session at the 32nd Korean Conference on Semiconductors.
 
-I received the **On-site Outstanding Poster Award (현장우수포스터상)** at the **32nd Korean Conference on Semiconductors (KCS 2025)**.
+Our poster explored a question about MobileNetV1 SSD Lite. When compressing a detector to four bits, which weights should we leave at full precision?
 
-[View the publication details](/publications/lee2025mobilenet/)
+We used the interquartile range to identify outliers. Keeping those weights at full precision brought detection accuracy to **58.42%**, close to the full-precision model’s 59.45% on our four-class dataset.
 
-</div>
-
-<a class="content-detail-back news-detail-back" href="{{ '/news/' | relative_url }}">Back to News</a>
+{% endcapture %}
+{% include_relative _news-item.liquid %}

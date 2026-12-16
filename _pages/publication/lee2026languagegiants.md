@@ -3,24 +3,30 @@ layout: page
 title: "Towards Efficient Language Giants: A Comprehensive Survey on Structural Optimizations and Compression Techniques for Large Language Models"
 permalink: /publications/lee2026languagegiants/
 nav: false
+tag: NN
+authors: Gilhyeon Lee<sup>*</sup>, Seonggeun Kim<sup>*</sup>, <em>Dongjun Lee</em>, Kyungmin Goh, and Hyun Kim
+venue: <em>Neural Networks</em>, vol. 201, article 108900, Sep 2026
+resources:
+  PDF: /assets/pdf/publications/lee2026languagegiants-paper.pdf
+  Publisher: https://www.sciencedirect.com/science/article/pii/S0893608026003618
+figure:
+  image: lee2026languagegiants.png
+  width: 1281
+  height: 880
+  alt: Diagrams of pruning, quantization, knowledge distillation, approximation and parameter sharing.
+  source: Fig. 3
+  caption: Five approaches to model compression, illustrated by the operations or parameters each one changes.
 ---
 
-<div class="content-detail publication-detail">
-  <span class="content-detail-tag publication-detail-tag">NN</span>
-  <p class="content-detail-authors publication-detail-authors">Gilhyeon Lee<sup>*</sup>, Seonggeun Kim<sup>*</sup>, <em>Dongjun Lee</em>, Kyungmin Goh, and Hyun Kim</p>
-  <p class="content-detail-meta publication-detail-venue"><em>Neural Networks</em>, vol. 201, article 108900, Sep 2026</p>
+{% capture story %}
 
-  <div class="content-detail-content publication-detail-description" markdown="1">
+## Where does an LLM spend memory and compute?
 
-This survey reviews structural optimization and compression techniques for reducing the computational and memory costs of large language models, with an emphasis on efficient deployment.
+A model can be too large to fit on a device, or it can fit and still take too long to generate a token. This survey organizes optimization methods around the parts of a language model that drive those costs.
 
-  </div>
+At the architectural level, we examine how changes to attention, feed-forward layers, normalization and positional encoding affect inference. At the model level, we compare **five families of compression techniques**.
 
-  <div class="content-detail-actions publication-detail-actions" aria-label="Publication resources">
-    <a class="publication-detail-button" href="{{ '/assets/pdf/publications/lee2026languagegiants-paper.pdf' | relative_url }}">PDF</a>
-    <a class="publication-detail-button" href="https://www.sciencedirect.com/science/article/pii/S0893608026003618">Paper</a>
-  </div>
+For example, quantization reduces the number of bits used to store a weight. Parameter sharing reduces the number of distinct weights a device must store. The two approaches place different demands on the hardware that runs the model.
 
-<a class="content-detail-back publication-detail-back" href="{{ '/publications/' | relative_url }}">Back to Publications</a>
-
-</div>
+{% endcapture %}
+{% include_relative _paper.liquid %}

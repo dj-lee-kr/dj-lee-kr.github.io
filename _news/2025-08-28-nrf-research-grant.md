@@ -1,34 +1,27 @@
 ---
 layout: page
-title: Selected for the 2025 NRF Master's Student Research Encouragement Grant
+title: NRF Master’s Student Research Encouragement Grant
 date: 2025-08-28
 permalink: /news/2025-nrf-research-grant/
 inline: false
 tag: Project
-summary: Selected for a new project under the 2025 Master's Student Research Encouragement Grant supported by the National Research Foundation of Korea✨
+summary: The National Research Foundation of Korea selected my proposal for a multiplier-free accelerator for mixture-of-experts models.
 related_posts: false
+facts:
+  Role: Principal investigator
+  Period: September 2025 – August 2026
+  Project: Multiplier-Free Hardware Platform Design Based on Ultra-Low Precision Quantization for Expert Layers
+related:
+  Explore the NRF project: /projects/multiplier-free-expert-layer/
 ---
 
-<div class="content-detail-tag news-detail-tag">{{ page.tag }}</div>
-<div class="content-detail-meta news-detail-date">
-  <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%b %d, %Y" }}</time>
-</div>
+{% capture story %}
 
-<a class="content-detail-back news-detail-back" href="{{ '/news/' | relative_url }}">Back to News</a>
+I received the **2025 Master’s Student Research Encouragement Grant** from the National Research Foundation of Korea to study how low-precision weights can simplify the hardware inside a language model accelerator.
 
-<div class="content-detail-content news-detail-content" markdown="1">
+Consider a weight that can take just three values, **−1, 0 or +1**. When accumulating a weighted sum, the circuit can subtract the input, skip it or add it. Each choice avoids a general-purpose multiplier.
 
-I was selected for a new project under the **2025 Master's Student Research Encouragement Grant**, supported by the National Research Foundation of Korea (NRF).
+My project investigates how to use these operations in the expert layers of a mixture-of-experts model while preserving prediction quality.
 
-## Project information
-
-- **Project:** Multiplier-Free Hardware Platform Design Based on Ultra-Low Precision Quantization for Expert Layers
-- **Program:** 2025 Master's Student Research Encouragement Grant
-- **Funding agency:** National Research Foundation of Korea
-- **Project period:** September 2025 – August 2026
-
-The project focuses on ultra-low-precision quantization and multiplier-free hardware architectures for efficient Mixture-of-Experts inference.
-
-[View the project details](/projects/multiplier-free-expert-layer/)
-
-</div>
+{% endcapture %}
+{% include_relative _news-item.liquid %}

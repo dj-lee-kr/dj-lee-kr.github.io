@@ -5,28 +5,24 @@ date: 2026-06-05
 permalink: /news/2026-ai-seoul-tech/
 inline: false
 tag: Scholarship
-summary: Selected as a master's researcher for the 2026 AI Seoul Tech Research Support Program supported by the Seoul Future Foundation🥳
+summary: The Seoul Future Foundation is supporting my research on language model compression and FPGA acceleration.
 related_posts: false
+facts:
+  Organization: Seoul Future Foundation
+  Selection: Master’s researcher
+  Focus: Low-bit vector quantization and FPGA accelerators
+related:
+  View publications: /publications/
+  Research experience: /cv/#research-experience
 ---
 
-<div class="content-detail-tag news-detail-tag">{{ page.tag }}</div>
-<div class="content-detail-meta news-detail-date">
-  <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%b %d, %Y" }}</time>
-</div>
+{% capture story %}
 
-<a class="content-detail-back news-detail-back" href="{{ '/news/' | relative_url }}">Back to News</a>
+The **Seoul Future Foundation** selected me as a master’s researcher for the 2026 AI Seoul Tech Research Support Program.
 
-<div class="content-detail-content news-detail-content" markdown="1">
+My research asks how to keep the memory savings of a compressed language model when it runs on hardware. In a mixture-of-experts model, a device may store many sets of weights even though each token uses only a few of them.
 
-I was selected as a master's researcher for the **2026 AI Seoul Tech Research Support Program**, supported by the Seoul Future Foundation.
+I’m studying how to represent groups of weights with short codes and how an FPGA can use those codes efficiently during inference.
 
-### Program information
-
-- **Program:** 2026 AI Seoul Tech Research Support Program
-- **Supporting organization:** Seoul Future Foundation
-- **Selection:** Master's researcher
-- **Selection date:** June 5, 2026
-
-Through this program, I will continue my research on efficient AI systems and hardware–algorithm co-design.
-
-</div>
+{% endcapture %}
+{% include_relative _news-item.liquid %}

@@ -55,8 +55,8 @@ For research inquiries or collaboration opportunities, please feel free to conta
             <span class="news-index-tag">{{ item.tag }}</span>
 
             <div class="news-index-content">
-              <p class="news-index-summary">{{ item.summary | default: item.excerpt | strip_html | strip_newlines }}</p>
-              <time datetime="{{ item.date | date_to_xmlschema }}">{{ item.date | date: "%b %d, %Y" }}</time>
+              <p class="news-index-summary">{{ item.title }}</p>
+              <time datetime="{{ item.date | date_to_xmlschema }}">{{ item.date | date: "%b %-d, %Y" }}</time>
             </div>
           </a>
         </li>

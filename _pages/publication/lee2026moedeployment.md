@@ -3,27 +3,38 @@ layout: page
 title: "Toward Efficient Deployment of Mixture of Experts Models: Quantization and Compression Analysis"
 permalink: /publications/lee2026moedeployment/
 nav: false
+tag: ICEIC
+authors: <em>Dongjun Lee</em>, Jin Shin, and Hyun Kim
+venue: <em>2026 International Conference on Electronics, Information, and Communication (ICEIC)</em> · Oral presentation · Macao, China · January 20, 2026
+resources:
+  PDF: /assets/pdf/publications/lee2026moedeployment-paper.pdf
+  Slides: /assets/pdf/publications/lee2026moedeployment-slides.pdf
+  Publisher: https://ieeexplore.ieee.org/abstract/document/11386441
+chart:
+  title: Switch-Transformer Base-128
+  unit: " GB"
+  max: 15
+  rows:
+    - name: FP16 baseline
+      value: "14.28"
+    - name: Ternary + dictionary
+      value: "1.19"
+      highlight: true
+    - name: Ternary + Huffman
+      value: "1.06"
+  source: Table III
+  caption: Stored model size. Both coding methods use the same ternary expert weights.
 ---
 
-<div class="content-detail publication-detail">
-  <span class="content-detail-tag publication-detail-tag">ICEIC</span>
-  <p class="content-detail-authors publication-detail-authors"><em>Dongjun Lee</em>, Jin Shin, and Hyun Kim</p>
-  <p class="content-detail-meta publication-detail-venue"><em>2026 International Conference on Electronics, Information, and Communication (ICEIC)</em>, Jan 2026</p>
+{% capture story %}
 
-  <div class="content-detail-content publication-detail-description" markdown="1">
+## How much time does compression cost?
 
-This work analyzes quantization and compression strategies for reducing the deployment cost of Mixture-of-Experts models.
+Experts accounted for **13.92 GB of a 14.28 GB model**. We quantized their weights to three values, then compared two ways of encoding them for storage.
 
-Oral presentation in Macao, China.
+Dictionary coding reduced the model to **1.19 GB** and took **0.72 seconds** to decode. Huffman coding saved another 0.13 GB, but decoding took 2,479.43 seconds in our implementation.
 
-  </div>
+These timings measure the work of unpacking the compressed weights. They exclude the time spent generating tokens.
 
-  <div class="content-detail-actions publication-detail-actions" aria-label="Publication resources">
-    <a class="publication-detail-button" href="{{ '/assets/pdf/publications/lee2026moedeployment-slides.pdf' | relative_url }}">Slide</a>
-    <a class="publication-detail-button" href="{{ '/assets/pdf/publications/lee2026moedeployment-paper.pdf' | relative_url }}">PDF</a>
-    <a class="publication-detail-button" href="https://ieeexplore.ieee.org/abstract/document/11386441">Paper</a>
-  </div>
-
-<a class="content-detail-back publication-detail-back" href="{{ '/publications/' | relative_url }}">Back to Publications</a>
-
-</div>
+{% endcapture %}
+{% include_relative _paper.liquid %}

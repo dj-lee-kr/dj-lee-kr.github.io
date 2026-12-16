@@ -1,0 +1,96 @@
+<div class="research-note" lang="{{ page.language | default: 'en' }}">
+  <div class="note-topline" lang="en">
+    <span class="note-tag">{{ page.tag }}</span>
+    <a href="{{ '/publications/' | relative_url }}">← Publications</a>
+  </div>
+  <div class="note-byline">
+    <p class="publication-detail-authors">{{ page.authors }}</p>
+    <p>{{ page.venue }}</p>
+    {% if page.authors contains '<sup>*</sup>' %}
+      <small>
+        {%- if page.language == 'ko' %}* 동등 기여{% else %}* Equal contribution{% endif -%}
+      </small>
+    {% endif %}
+    <div class="publication-detail-actions" aria-label="Publication resources" lang="en">
+      {% for resource in page.resources %}
+        {% assign url = resource[1] %}
+        {% unless url contains '://' %}
+          {% assign url = url | relative_url %}
+        {% endunless %}
+        <a class="publication-detail-button" href="{{ url }}">{{ resource[0] }}</a>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="note-body">
+    <div class="note-story">
+      {{ story | markdownify }}
+    </div>
+    {% assign figure = page.figure %}
+    {% if figure %}
+      <figure class="note-figure">
+        {% assign image = figure.image | prepend: '/assets/img/research/' | relative_url %}
+        <button
+          type="button"
+          class="note-image"
+          popovertarget="paper-figure"
+          aria-label="{% if page.language == 'ko' %}그림 확대{% else %}Enlarge figure{% endif %}"
+        >
+          <img src="{{ image }}" width="{{ figure.width }}" height="{{ figure.height }}" alt="{{ figure.alt | escape }}">
+        </button>
+        <div id="paper-figure" class="note-zoom" popover>
+          <button
+            type="button"
+            popovertarget="paper-figure"
+            popovertargetaction="hide"
+            aria-label="{% if page.language == 'ko' %}닫기{% else %}Close{% endif %}"
+          >
+            <img src="{{ image }}" alt="{{ figure.alt | escape }}">
+            <span aria-hidden="true">×</span>
+          </button>
+        </div>
+        <figcaption>
+          <a href="{{ image }}">
+            {{- figure.source }}
+            <span aria-hidden="true">↗</span></a
+          >
+          {{ figure.caption }}
+        </figcaption>
+      </figure>
+    {% elsif page.chart %}
+      {% assign chart = page.chart %}
+      <figure class="note-figure">
+        <div class="note-chart">
+          <h2>{{ chart.title }}</h2>
+          {% for row in chart.rows %}
+            <div class="note-bar{% if row.highlight %} highlight-bar{% endif %}">
+              <span>{{ row.name }}</span>
+              <strong>
+                {{- row.value -}}
+                {{- chart.unit -}}
+              </strong>
+              <div aria-hidden="true"><span style="width: {{ row.value | times: 100.0 | divided_by: chart.max }}%"></span></div>
+            </div>
+          {% endfor %}
+        </div>
+        <figcaption>
+          <strong>{{ chart.source }}</strong> {{ chart.caption }}
+        </figcaption>
+      </figure>
+    {% endif %}
+  </div>
+  {% if page.related %}
+    <div class="note-related" lang="en">
+      {% for link in page.related %}
+        {% assign url = link[1] %}
+        {% unless url contains '://' %}
+          {% assign url = url | relative_url %}
+        {% endunless %}
+        <a href="{{ url }}">
+          {{- link[0] }}
+          <span aria-hidden="true">→</span></a
+        >
+      {% endfor %}
+    </div>
+  {% endif %}
+</div>

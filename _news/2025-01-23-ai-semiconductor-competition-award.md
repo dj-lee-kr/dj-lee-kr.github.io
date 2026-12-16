@@ -1,23 +1,28 @@
 ---
 layout: page
-title: Received the Excellence Award at the 2024 AI Semiconductor Idea/Design Competition
+title: Excellence Award at the 2024 AI Semiconductor Idea/Design Competition
 date: 2025-01-23
 permalink: /news/2024-ai-semiconductor-competition-award/
 inline: false
 tag: Award
-summary: Received the Excellence Award (President's Award) at the 2024 AI Semiconductor Idea/Design Competition🏆
+summary: Team Bitracers received the SeoulTech President’s Award for an FPGA accelerator for real-time deepfake detection.
 related_posts: false
+figure:
+  image: bitracers.jpg
+  width: 1440
+  height: 960
+  alt: Team Bitracers receiving the award on stage with the competition presenter.
+  source: Team Bitracers
+  caption: The award ceremony on January 23, 2025.
 ---
 
-<div class="content-detail-tag news-detail-tag">{{ page.tag }}</div>
-<div class="content-detail-meta news-detail-date">
-  <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%b %d, %Y" }}</time>
-</div>
+{% capture story %}
 
-<a class="content-detail-back news-detail-back" href="{{ '/news/' | relative_url }}">Back to News</a>
+Our team, **Bitracers**, received the Excellence Award (SeoulTech President’s Award, 우수상·총장상) for a hardware design that detects deepfakes in real time.
 
-<div class="content-detail-content news-detail-content" markdown="1">
+We implemented a MobileNetV1 SSD Lite detector on a Xilinx ZCU102 FPGA. Our prototype sustained **29.85 GOPS at 4.809 W**, or 6.21 billion operations per second per watt.
 
-I received the **Excellence Award (President's Award; 우수상·총장상)** at the **2024 AI Semiconductor Idea/Design Competition**.
+I worked on the design with 고준하, 박준오 and 고경민.
 
-</div>
+{% endcapture %}
+{% include_relative _news-item.liquid %}

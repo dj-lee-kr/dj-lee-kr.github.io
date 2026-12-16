@@ -1,23 +1,28 @@
 ---
 layout: page
-title: Started the Master's Program and Joined IDSL at SeoulTech
+title: Starting my master’s degree at SeoulTech
 date: 2025-03-04
 permalink: /news/2025-ms-admission-idsl/
 inline: false
 tag: Education
-summary: Started the master's program at SeoulTech and joined the Intelligent Digital Systems Design Laboratory (IDSL).
+summary: I continued my research at IDSL, moving from FPGA-based object detection to efficient language model inference.
 related_posts: false
+facts:
+  Program: M.S. in Electrical and Information Engineering
+  Laboratory: Intelligent Digital Systems Design Laboratory (IDSL)
+  Advisor: Prof. Hyun Kim
+related:
+  Visit IDSL: https://idsl.seoultech.ac.kr/
+  Research experience: /cv/#research-experience
 ---
 
-<div class="content-detail-tag news-detail-tag">{{ page.tag }}</div>
-<div class="content-detail-meta news-detail-date">
-  <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%b %d, %Y" }}</time>
-</div>
+{% capture story %}
 
-<div class="content-detail-content news-detail-content" markdown="1">
+After completing my bachelor’s degree in February, I began my master’s at **Seoul National University of Science and Technology** under the supervision of Prof. Hyun Kim.
 
-I started the master's program in Electrical and Information Engineering at **Seoul National University of Science and Technology (SeoulTech)** and joined the **Intelligent Digital Systems Design Laboratory (IDSL)**.
+I first joined IDSL as an undergraduate researcher in January 2024. Building FPGA accelerators for object detection taught me how a change in numerical precision can affect both accuracy and hardware cost.
 
-</div>
+In my graduate research, I’m studying how to compress large language models and design hardware that can work directly with the compressed weights.
 
-<a class="content-detail-back news-detail-back" href="{{ '/news/' | relative_url }}">Back to News</a>
+{% endcapture %}
+{% include_relative _news-item.liquid %}

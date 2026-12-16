@@ -6,20 +6,33 @@ nav: true
 nav_order: 5
 ---
 
-<div class="ip-list">
-  {% for record in site.data.cv.cv.sections["Intellectual Property"] %}
-    <section class="ip-record" id="{{ record.kind | slugify }}">
-      <div class="ip-meta">
-        <h2>{{ record.kind }}</h2>
-        <time datetime="{{ record.date | date: '%Y-%m-%d' }}">{{ record.date }}</time>
-      </div>
-      <h3>{{ record.name }}</h3>
-      <p lang="ko">{{ record.summary }}</p>
-      <ul>
-        {% for detail in record.highlights %}
-          <li>{{ detail }}</li>
-        {% endfor %}
-      </ul>
-    </section>
+{% assign years = site.data.cv.cv.sections["Intellectual Property"] | group_by_exp: "record", "record.date | date: '%Y'" %}
+
+<div class="publications ip-list">
+  {% for year in years %}
+    <h2 class="bibliography">{{ year.name }}</h2>
+    <ol class="bibliography">
+      {% for record in year.items %}
+        {% assign filing = record.highlights.first | split: " · " %}
+        <li class="ip-record" id="{{ record.kind | slugify }}">
+          <div class="row">
+            <div class="col col-sm-2 abbr">
+              <span class="badge" title="{{ record.kind }}">{{ record.kind | split: " " | first }}</span>
+            </div>
+            <div class="col-sm-8">
+              <h3 class="title">{{ record.name }}</h3>
+              <div class="author" lang="ko">{{ record.summary }}</div>
+              <div class="periodical">
+                <em>{{ filing.last }}</em> · <span>{{ filing.first }}</span> ·
+                <time datetime="{{ record.date | date: '%Y-%m-%d' }}">{{ record.date }}</time>
+              </div>
+              {% for detail in record.highlights offset: 1 %}
+                <div class="ip-credit">{{ detail | replace: "Dongjun Lee", "<em>Dongjun Lee</em>" }}</div>
+              {% endfor %}
+            </div>
+          </div>
+        </li>
+      {% endfor %}
+    </ol>
   {% endfor %}
 </div>
