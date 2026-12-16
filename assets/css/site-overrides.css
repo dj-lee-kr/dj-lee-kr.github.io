@@ -395,6 +395,13 @@ html[data-theme="dark"] .navbar .navbar-brand {
   color: var(--global-text-color-light);
 }
 
+.author-credit {
+  display: inline-block;
+  margin-inline-start: 0.4rem;
+  font-weight: 400;
+  color: var(--global-text-color-light);
+}
+
 .publication-detail-authors {
   margin-bottom: 6px;
   font-size: var(--publication-detail-authors-font-size);
