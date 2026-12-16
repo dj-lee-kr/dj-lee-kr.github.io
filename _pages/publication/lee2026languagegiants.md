@@ -9,24 +9,26 @@ venue: <em>Neural Networks</em>, vol. 201, article 108900, Sep 2026
 resources:
   PDF: /assets/pdf/publications/lee2026languagegiants-paper.pdf
   Publisher: https://www.sciencedirect.com/science/article/pii/S0893608026003618
-figure:
-  image: lee2026languagegiants.png
-  width: 1281
-  height: 880
-  alt: Diagrams of pruning, quantization, knowledge distillation, approximation and parameter sharing.
-  source: Fig. 3
-  caption: Five approaches to model compression, illustrated by the operations or parameters each one changes.
+figures:
+  - image: lee2026languagegiants.png
+    width: 1281
+    height: 880
+    alt: Diagrams of pruning, quantization, knowledge distillation, approximation and parameter sharing.
+    caption: Five families of model compression techniques and the operations or parameters each one changes.
 ---
 
+{% capture overview %}
+
+This survey examines how to reduce the memory and computation required to run large language models. We bring together research on efficient Transformer architectures and methods for compressing trained models. We compare their effects on accuracy, memory use and inference latency, then outline how to combine them for different deployment constraints.
+
+{% endcapture %}
 {% capture story %}
 
-## Where does an LLM spend memory and compute?
+## Choosing an optimization for a device
 
-A model can be too large to fit on a device, or it can fit and still take too long to generate a token. This survey organizes optimization methods around the parts of a language model that drive those costs.
+At the architectural level, we examine attention, feed-forward networks, normalization and positional encoding. For example, changing how attention processes a long sequence can reduce the work required to generate each token.
 
-At the architectural level, we examine how changes to attention, feed-forward layers, normalization and positional encoding affect inference. At the model level, we compare **five families of compression techniques**.
-
-For example, quantization reduces the number of bits used to store a weight. Parameter sharing reduces the number of distinct weights a device must store. The two approaches place different demands on the hardware that runs the model.
+When model weights exceed the available memory, quantization and parameter sharing offer two ways to reduce storage. Quantization stores fewer bits per weight. Parameter sharing lets several layers reuse one set of weights. We also examine pruning, knowledge distillation and approximation.
 
 {% endcapture %}
 {% include_relative _paper.liquid %}

@@ -2,7 +2,7 @@
 layout: page
 permalink: /cv/
 title: CV
-nav: false
+nav: true
 nav_order: 1
 cv_pdf: /assets/rendercv/rendercv_output/Dongjun_Lee_CV.pdf
 ---
@@ -17,24 +17,25 @@ cv_pdf: /assets/rendercv/rendercv_output/Dongjun_Lee_CV.pdf
   {% for section in cv.sections %}
     <section id="{{ section[0] | slugify }}">
       <h2>{{ section[0] }}</h2>
-      {% for item in section[1] %}
-        {% if item.bullet %}
-          <p>{{ item.bullet }}</p>
-        {% elsif item.label %}
-          <p><strong>{{ item.label }}</strong> · {{ item.details }}</p>
-        {% elsif item.institution or item.company or item.name or item.title %}
-          <div class="cv-record">
-            <div class="cv-heading">
-              <h3>
-                {% if item.institution %}
-                  {{ item.degree }} in {{ item.area }}
-                {% elsif item.doi %}
-                  <a href="https://doi.org/{{ item.doi }}">{{ item.title }}</a>
-                {% else %}
-                  {{ item.position | default: item.name | default: item.title }}
-                {% endif %}
-              </h3>
-              <span>
+      {% assign first_item = section[1] | first %}
+      {% if first_item.bullet %}
+        <ul class="cv-interests">
+          {% for item in section[1] %}
+            <li>{{ item.bullet }}</li>
+          {% endfor %}
+        </ul>
+      {% elsif first_item.label %}
+        <dl class="cv-skills">
+          {% for item in section[1] %}
+            <dt>{{ item.label }}</dt>
+            <dd>{{ item.details }}</dd>
+          {% endfor %}
+        </dl>
+      {% else %}
+        {% for item in section[1] %}
+          {% if item.institution or item.company or item.name or item.title %}
+            <div class="cv-record">
+              <span class="cv-date">
                 {% assign date_text = item.date | append: "" %}
                 {% if item.start_date %}
                   {{ item.start_date | append: "-01" | date: "%b %Y" }} –
@@ -44,32 +45,43 @@ cv_pdf: /assets/rendercv/rendercv_output/Dongjun_Lee_CV.pdf
                 {% elsif date_text.size == 10 %}
                   {{ date_text | date: "%b %-d, %Y" }}
                 {% else %}
-                  {{ date_text }}
+                  {{ date_text | default: item.location }}
                 {% endif %}
               </span>
+              <div class="cv-description">
+                <h3>
+                  {% if item.institution %}
+                    {{ item.degree }} in {{ item.area }}
+                  {% elsif item.doi %}
+                    <a href="https://doi.org/{{ item.doi }}">{{ item.title }}</a>
+                  {% else %}
+                    {{ item.position | default: item.name | default: item.title }}
+                  {% endif %}
+                </h3>
+                {% if item.institution or item.company %}
+                  <p class="cv-venue">{{ item.institution | default: item.company }} · {{ item.location }}</p>
+                {% elsif item.location %}
+                  {% if item.date or item.start_date %}<p class="cv-venue">{{ item.location }}</p>{% endif %}
+                {% endif %}
+                {% if item.authors %}
+                  <p class="cv-authors">{{ item.authors | join: ", " | replace: "**", "*" | markdownify | remove: '<p>' | remove: '</p>' }}</p>
+                  <p class="cv-venue"><em>{{ item.journal }}</em></p>
+                {% endif %}
+                {% if item.summary %}<p>{{ item.summary }}</p>{% endif %}
+                {% if item.highlights %}
+                  <ul>
+                    {% for detail in item.highlights %}
+                      <li>{{ detail }}</li>
+                    {% endfor %}
+                  </ul>
+                {% endif %}
+              </div>
             </div>
-            {% if item.institution or item.company %}
-              <p>{{ item.institution | default: item.company }} · {{ item.location }}</p>
-            {% elsif item.location %}
-              <p>{{ item.location }}</p>
-            {% endif %}
-            {% if item.authors %}
-              <p>{{ item.authors | join: ", " | markdownify | remove: '<p>' | remove: '</p>' }}</p>
-              <p><em>{{ item.journal }}</em></p>
-            {% endif %}
-            {% if item.summary %}<p>{{ item.summary }}</p>{% endif %}
-            {% if item.highlights %}
-              <ul>
-                {% for detail in item.highlights %}
-                  <li>{{ detail }}</li>
-                {% endfor %}
-              </ul>
-            {% endif %}
-          </div>
-        {% else %}
-          <p>{{ item }}</p>
-        {% endif %}
-      {% endfor %}
+          {% else %}
+            <p class="cv-summary">{{ item }}</p>
+          {% endif %}
+        {% endfor %}
+      {% endif %}
     </section>
   {% endfor %}
 </div>

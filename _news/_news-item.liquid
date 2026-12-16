@@ -1,15 +1,11 @@
 <div class="research-note">
-  <div class="note-topline">
-    <span class="note-tag">{{ page.tag }}</span>
-    <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%B %-d, %Y' }}</time>
-    <a href="{{ '/news/' | relative_url }}">← News</a>
-  </div>
+  <span class="content-detail-tag">{{ page.tag }}</span>
+  <time class="content-detail-meta news-detail-date" datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%b %d, %Y' }}</time>
   <div class="note-body">
     <div class="note-story">
       {{ story | markdownify }}
     </div>
-    {% assign figure = page.figure %}
-    {% if figure %}
+    {% for figure in page.figures %}
       <figure class="note-figure">
         {% assign image = figure.image | prepend: '/assets/img/research/' %}
         {% if figure.link %}
@@ -17,25 +13,23 @@
             <img src="{{ image | relative_url }}" width="{{ figure.width }}" height="{{ figure.height }}" alt="{{ figure.alt | escape }}">
           </a>
         {% else %}
-          <button type="button" class="note-image" popovertarget="award-photo" aria-label="Enlarge photograph">
+          <button type="button" class="note-image" popovertarget="award-photo-{{ forloop.index }}" aria-label="Enlarge photograph">
             <img src="{{ image | relative_url }}" width="{{ figure.width }}" height="{{ figure.height }}" alt="{{ figure.alt | escape }}">
           </button>
-          <div id="award-photo" class="note-zoom" popover>
-            <button type="button" popovertarget="award-photo" popovertargetaction="hide" aria-label="Close">
+          <div id="award-photo-{{ forloop.index }}" class="note-zoom" popover>
+            <button type="button" popovertarget="award-photo-{{ forloop.index }}" popovertargetaction="hide" aria-label="Close">
               <img src="{{ image | relative_url }}" alt="{{ figure.alt | escape }}">
               <span aria-hidden="true">×</span>
             </button>
           </div>
         {% endif %}
         <figcaption>
-          <a href="{{ figure.link | default: image | relative_url }}">
-            {{- figure.source }}
-            <span aria-hidden="true">↗</span></a
-          >
+          <a href="{{ figure.link | default: image | relative_url }}">Figure {{ forloop.index }}.</a>
           {{ figure.caption }}
         </figcaption>
       </figure>
-    {% elsif page.facts %}
+    {% endfor %}
+    {% if page.facts %}
       <dl class="note-facts">
         {% for fact in page.facts %}
           <dt>{{ fact[0] }}</dt>
@@ -52,10 +46,12 @@
           {% assign url = url | relative_url %}
         {% endunless %}
         <a href="{{ url }}">
-          {{- link[0] }}
-          <span aria-hidden="true">→</span></a
-        >
+          {{- link[0] -}}
+        </a>
       {% endfor %}
     </div>
   {% endif %}
+  <div class="content-detail-actions">
+    <a class="content-detail-back" href="{{ '/news/' | relative_url }}">Back to News</a>
+  </div>
 </div>

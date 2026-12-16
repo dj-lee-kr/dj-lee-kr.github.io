@@ -18,7 +18,7 @@ related:
 
 {% capture story %}
 
-The **Seoul Future Foundation** selected me as a master’s researcher for the 2026 AI Seoul Tech Research Support Program.
+The Seoul Future Foundation selected me as a master’s researcher for the 2026 AI Seoul Tech Research Support Program.
 
 My research asks how to keep the memory savings of a compressed language model when it runs on hardware. In a mixture-of-experts model, a device may store many sets of weights even though each token uses only a few of them.
 

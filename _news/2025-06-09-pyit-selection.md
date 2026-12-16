@@ -17,11 +17,11 @@ related:
 
 {% capture story %}
 
-SeoulTech selected our team for the **2025 Promising Young Investigator Teams (PYIT) Research Support Program**.
+SeoulTech selected our team for the 2025 Promising Young Investigator Teams (PYIT) Research Support Program.
 
 A mixture-of-experts language model uses only a few experts for each token. If the selected weights are still in off-chip memory when the token arrives, the accelerator has to wait.
 
-We studied whether we could **predict which experts to load** before the router makes its decision. We also explored ternary quantization to reduce the amount of data each transfer requires.
+We studied whether we could predict which experts to load before the router makes its decision. We also explored ternary quantization to reduce the amount of data each transfer requires.
 
 {% endcapture %}
 {% include_relative _news-item.liquid %}

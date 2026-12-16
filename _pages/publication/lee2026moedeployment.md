@@ -10,31 +10,33 @@ resources:
   PDF: /assets/pdf/publications/lee2026moedeployment-paper.pdf
   Slides: /assets/pdf/publications/lee2026moedeployment-slides.pdf
   Publisher: https://ieeexplore.ieee.org/abstract/document/11386441
-chart:
-  title: Switch-Transformer Base-128
-  unit: " GB"
-  max: 15
-  rows:
-    - name: FP16 baseline
-      value: "14.28"
-    - name: Ternary + dictionary
-      value: "1.19"
-      highlight: true
-    - name: Ternary + Huffman
-      value: "1.06"
-  source: Table III
-  caption: Stored model size. Both coding methods use the same ternary expert weights.
+figures:
+  - title: Switch-Transformer Base-128
+    unit: " GB"
+    max: 15
+    rows:
+      - name: FP16 baseline
+        value: "14.28"
+      - name: Ternary + dictionary
+        value: "1.19"
+        highlight: true
+      - name: Ternary + Huffman
+        value: "1.06"
+    caption: Storage required by Switch-Transformer Base-128 in FP16 and after encoding the same ternary expert weights with dictionary or Huffman coding.
 ---
 
+{% capture overview %}
+
+We studied how to reduce the memory required by mixture-of-experts (MoE) language models while preserving prediction quality and keeping decoding time short. On Switch-Transformer Base-128, experts accounted for 13.92 GB of the 14.28 GB model. We quantized the expert weights to three values, then compared two ways to store them. Dictionary coding reduced the model to 1.19 GB and took 0.72 seconds to decode.
+
+{% endcapture %}
 {% capture story %}
 
-## How much time does compression cost?
+## Prediction quality and decoding time
 
-Experts accounted for **13.92 GB of a 14.28 GB model**. We quantized their weights to three values, then compared two ways of encoding them for storage.
+We first compared two ways of choosing the ternary weights. GPTQ compensates for errors introduced as it quantizes the weights. It achieved a loss of 2.27 on WikiText-2, compared with 4.27 for rounding to the nearest value and 1.97 for the original FP16 model.
 
-Dictionary coding reduced the model to **1.19 GB** and took **0.72 seconds** to decode. Huffman coding saved another 0.13 GB, but decoding took 2,479.43 seconds in our implementation.
-
-These timings measure the work of unpacking the compressed weights. They exclude the time spent generating tokens.
+Huffman coding compressed the model to 1.06 GB, saving another 0.13 GB over dictionary coding. In our implementation, unpacking the Huffman codes took 2,479.43 seconds. Both timings measure how long it took to reconstruct the weights before inference.
 
 {% endcapture %}
 {% include_relative _paper.liquid %}

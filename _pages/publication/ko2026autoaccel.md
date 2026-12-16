@@ -9,24 +9,26 @@ venue: <em>Journal of Real-Time Image Processing</em>, vol. 23, article 7, 2026 
 resources:
   PDF: /assets/pdf/publications/ko2026autoaccel-paper.pdf
   Publisher: https://link.springer.com/article/10.1007/s11554-025-01796-7
-figure:
-  image: ko2026autoaccel.png
-  width: 1281
-  height: 620
-  alt: The adaptive buffer extends activation storage for high-resolution layers and weight storage for low-resolution layers.
-  source: Fig. 5
-  caption: The striped memory bank switches between activations and weights as the feature maps shrink.
+figures:
+  - image: ko2026autoaccel.png
+    width: 1281
+    height: 620
+    alt: The adaptive buffer extends activation storage for high-resolution layers and weight storage for low-resolution layers.
+    caption: The striped buffer stores activations in high-resolution layers (left) and weights in low-resolution layers (right).
 ---
 
+{% capture overview %}
+
+AUTO-Accel combines quantization, on-chip memory allocation and a tiled processing pipeline to run object detection on an FPGA. We designed these components together to reduce off-chip memory traffic and simplify the arithmetic needed for inference. On a Xilinx ZCU102 running at 200 MHz, our INT8 MobileNetV1 SSD Lite detector processed 63.26 frames per second at 5.5 W with 256 × 256 inputs, or 11.50 frames per second per watt.
+
+{% endcapture %}
 {% capture story %}
 
-## One buffer for two workloads
+## How the accelerator reuses memory
 
-Early layers in an object detector produce large feature maps. Later layers need more space for weights. AUTO-Accel reassigns a shared bank of on-chip memory at each layer so that both stages can use the same hardware.
+Early layers produce large feature maps. Later layers need more space for weights. A shared bank of on-chip memory switches between these two uses as the detector moves from layer to layer.
 
-The accelerator pipelines depthwise and pointwise convolutions. It also approximates scale factors with sums of powers of two, replacing multiplication in the scaling step with shifts and additions.
-
-On a Xilinx ZCU102 at 200 MHz, the INT8 MobileNetV1 SSD Lite detector processed **63.26 frames per second at 5.5 W** with 256 × 256 inputs. That corresponds to 11.50 frames per second per watt (Table 2).
+The accelerator processes feature maps in tiles and pipelines depthwise and pointwise convolutions to reuse intermediate results on chip. We also combine consecutive scaling steps and approximate the resulting factor with a sum of powers of two, so the scaling circuit can use shifts and additions.
 
 {% endcapture %}
 {% include_relative _paper.liquid %}

@@ -18,7 +18,7 @@ related:
 
 {% capture story %}
 
-After completing my bachelor’s degree in February, I began my master’s at **Seoul National University of Science and Technology** under the supervision of Prof. Hyun Kim.
+After completing my bachelor’s degree in February, I began my master’s at Seoul National University of Science and Technology under the supervision of Prof. Hyun Kim.
 
 I first joined IDSL as an undergraduate researcher in January 2024. Building FPGA accelerators for object detection taught me how a change in numerical precision can affect both accuracy and hardware cost.
 

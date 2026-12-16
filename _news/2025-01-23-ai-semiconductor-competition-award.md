@@ -7,20 +7,19 @@ inline: false
 tag: Award
 summary: Team Bitracers received the SeoulTech President’s Award for an FPGA accelerator for real-time deepfake detection.
 related_posts: false
-figure:
-  image: bitracers.jpg
-  width: 1440
-  height: 960
-  alt: Team Bitracers receiving the award on stage with the competition presenter.
-  source: Team Bitracers
-  caption: The award ceremony on January 23, 2025.
+figures:
+  - image: bitracers.jpg
+    width: 1440
+    height: 960
+    alt: Team Bitracers receiving the award on stage with the competition presenter.
+    caption: Team Bitracers at the AI Semiconductor Idea/Design Competition award ceremony on January 23, 2025.
 ---
 
 {% capture story %}
 
-Our team, **Bitracers**, received the Excellence Award (SeoulTech President’s Award, 우수상·총장상) for a hardware design that detects deepfakes in real time.
+Our team, Bitracers, received the Excellence Award (SeoulTech President’s Award, 우수상·총장상) for a hardware design that detects deepfakes in real time.
 
-We implemented a MobileNetV1 SSD Lite detector on a Xilinx ZCU102 FPGA. Our prototype sustained **29.85 GOPS at 4.809 W**, or 6.21 billion operations per second per watt.
+We implemented a MobileNetV1 SSD Lite detector on a Xilinx ZCU102 FPGA. Our prototype sustained 29.85 GOPS at 4.809 W, or 6.21 billion operations per second per watt.
 
 I worked on the design with 고준하, 박준오 and 고경민.
 

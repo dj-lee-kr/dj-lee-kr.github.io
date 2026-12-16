@@ -17,9 +17,9 @@ related:
 
 {% capture story %}
 
-I received the **2025 Master’s Student Research Encouragement Grant** from the National Research Foundation of Korea to study how low-precision weights can simplify the hardware inside a language model accelerator.
+I received the 2025 Master’s Student Research Encouragement Grant from the National Research Foundation of Korea to study how low-precision weights can simplify the hardware inside a language model accelerator.
 
-Consider a weight that can take just three values, **−1, 0 or +1**. When accumulating a weighted sum, the circuit can subtract the input, skip it or add it. Each choice avoids a general-purpose multiplier.
+Consider a weight that can take just three values, −1, 0 or +1. When accumulating a weighted sum, the circuit can subtract the input, skip it or add it. Each choice avoids a general-purpose multiplier.
 
 My project investigates how to use these operations in the expert layers of a mixture-of-experts model while preserving prediction quality.
 
