@@ -91,6 +91,17 @@ html[data-theme="dark"] .navbar .navbar-brand {
   column-gap: 12px;
 }
 
+@media (min-width: 576px) and (max-width: 720px) {
+  .navbar .navbar-menu-list {
+    column-gap: 4px;
+  }
+
+  .navbar .navbar-nav .nav-item .nav-link {
+    padding-inline: 4px;
+    font-size: 0.875rem;
+  }
+}
+
 .navbar .navbar-nav .nav-item .nav-link {
   font-weight: 400 !important;
 }
@@ -414,6 +425,103 @@ html[data-theme="dark"] .navbar .navbar-brand {
   margin-bottom: 2.5rem;
 }
 
+/* Intellectual property and CV */
+.ip-record,
+.academic-cv section {
+  border-top: 1px solid var(--global-divider-color);
+  padding: 1.6rem 0;
+}
+
+.ip-meta,
+.cv-heading,
+.cv-contact {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+}
+
+.cv-contact {
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 1.25rem;
+}
+
+.ip-meta h2,
+.academic-cv h2 {
+  margin: 0 0 0.75rem;
+  color: var(--global-theme-color);
+  font-weight: 500;
+  font-size: 1.1rem;
+}
+
+.academic-cv h2 {
+  font-size: 1.35rem;
+}
+
+.ip-meta time,
+.cv-heading span {
+  flex-shrink: 0;
+  color: var(--global-text-color-light);
+  font-size: 0.95rem;
+}
+
+.ip-record h3,
+.academic-cv h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.ip-record h3 {
+  font-size: 1.3rem;
+  text-wrap: balance;
+}
+
+.ip-record p,
+.academic-cv h3,
+.academic-cv p,
+.post:has(.publication-detail[lang="ko"]) .post-title,
+.publication-detail[lang="ko"] p {
+  word-break: keep-all;
+  text-wrap: pretty;
+}
+
+.publication-detail .paper-number {
+  white-space: nowrap;
+}
+
+.ip-record p,
+.academic-cv p {
+  margin: 0.3rem 0 0;
+}
+
+.ip-record ul,
+.academic-cv ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1.25rem;
+}
+
+.cv-record + .cv-record {
+  margin-top: 1.25rem;
+}
+
+@media (max-width: 640px) {
+  .ip-meta,
+  .cv-heading {
+    flex-direction: column;
+  }
+
+  .ip-meta h2 {
+    margin-bottom: 0;
+  }
+
+  .ip-meta {
+    margin-bottom: 0.75rem;
+  }
+}
+
 /* Publication listing */
 body .publications h2.bibliography {
   margin: 48px 0 16px;
@@ -586,6 +694,13 @@ body .publications ol.bibliography > li {
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   line-clamp: 2;
+  word-break: keep-all;
+}
+
+.publications:not(.about-recent-publications) ol.bibliography li .title {
+  display: block;
+  overflow: visible;
+  text-wrap: pretty;
 }
 
 .publications ol.bibliography li .periodical {
