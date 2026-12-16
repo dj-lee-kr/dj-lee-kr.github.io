@@ -63,6 +63,10 @@ const publicationResources = {
     { label: "Poster", href: "/assets/pdf/publications/lee2026gatingweighted-slides.pdf" },
     { label: "PDF", href: "/assets/pdf/publications/lee2026gatingweighted-paper.pdf" },
   ],
+  lee2026latticecode: [
+    { label: "Poster", href: "/assets/pdf/publications/lee2026latticecode-slides.pdf" },
+    { label: "PDF", href: "/assets/pdf/publications/lee2026latticecode-paper.pdf" },
+  ],
   lee2026languagegiants: [
     { label: "PDF", href: "/assets/pdf/publications/lee2026languagegiants-paper.pdf" },
     { label: "Paper", href: "https://www.sciencedirect.com/science/article/pii/S0893608026003618" },

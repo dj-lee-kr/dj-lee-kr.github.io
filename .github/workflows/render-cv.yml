@@ -24,6 +24,8 @@ jobs:
           python-version: "3.12"
       - name: Install RenderCV
         run: |
+          sudo apt-get update
+          sudo apt-get install -y fonts-noto-cjk
           pip install -r requirements.txt
       - name: RenderCV
         run: |
@@ -42,7 +44,8 @@ jobs:
             echo "Missing RenderCV config file!"
             exit 1
           fi
-          rendercv render $cv_file --settings $settings
+          rendercv render "$cv_file" --settings "$settings" \
+            --design "$rendercv_dir/design.yaml" --locale-catalog "$rendercv_dir/locale.yaml"
           rm assets/rendercv/rendercv_output/*.typ
       - name: Upload rendercv_output as an artifact
         uses: actions/upload-artifact@v4
@@ -53,6 +56,7 @@ jobs:
         run: |
           git config --global user.name "${{ github.actor }}"
           git config --global user.email "${{ github.actor }}@users.noreply.github.com"
-          git add -A
+          git add assets/rendercv/rendercv_output/*.pdf
+          git diff --cached --quiet && exit 0
           git commit -m "chore: render the latest CV"
           git push

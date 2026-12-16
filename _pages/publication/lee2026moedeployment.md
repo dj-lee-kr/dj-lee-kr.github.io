@@ -8,11 +8,13 @@ nav: false
 <div class="content-detail publication-detail">
   <span class="content-detail-tag publication-detail-tag">ICEIC</span>
   <p class="content-detail-authors publication-detail-authors"><em>Dongjun Lee</em>, Jin Shin, and Hyun Kim</p>
-  <p class="content-detail-meta publication-detail-venue"><em>2026 International Conference on Electronics, Information and Communication (ICEIC)</em>, Jan 2026</p>
+  <p class="content-detail-meta publication-detail-venue"><em>2026 International Conference on Electronics, Information, and Communication (ICEIC)</em>, Jan 2026</p>
 
   <div class="content-detail-content publication-detail-description" markdown="1">
 
 This work analyzes quantization and compression strategies for reducing the deployment cost of Mixture-of-Experts models.
+
+Oral presentation in Macao, China.
 
   </div>
 

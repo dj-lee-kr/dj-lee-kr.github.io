@@ -8,11 +8,13 @@ nav: false
 <div class="content-detail publication-detail">
   <span class="content-detail-tag publication-detail-tag">JRTIP</span>
   <p class="content-detail-authors publication-detail-authors">Junha Ko<sup>*</sup>, <em>Dongjun Lee</em><sup>*</sup>, Youngchan Kim, and Hyun Kim</p>
-  <p class="content-detail-meta publication-detail-venue"><em>Journal of Real-Time Image Processing</em>, vol. 23, no. 1, pp. 7, Nov 2025</p>
+  <p class="content-detail-meta publication-detail-venue"><em>Journal of Real-Time Image Processing</em>, vol. 23, article 7, 2026</p>
 
   <div class="content-detail-content publication-detail-description" markdown="1">
 
 AUTO-Accel is a software/hardware co-design framework that combines adaptive unified buffer mapping and power-of-two quantization for efficient FPGA-based object detection acceleration.
+
+Published online on November 13, 2025.
 
   </div>
 

@@ -19,7 +19,7 @@ cv:
 
   sections:
     Summary:
-      - M.S. student in the Department of Electrical and Information Engineering at Seoul National University of Science and Technology. Research interests include AI accelerators, digital system design, and deep learning.
+      - I design quantization algorithms and digital accelerators together to reduce the memory and computation required for large language model inference.
 
     Education:
       - institution: Seoul National University of Science and Technology
@@ -27,7 +27,10 @@ cv:
         degree: M.S.
         location: Seoul, Korea
         start_date: 2025-03
-        end_date: present
+        end_date: 2027-02
+        highlights:
+          - Expected graduation in February 2027. Advised by Prof. Hyun Kim.
+          - "Master's thesis — Hardware–Software Co-Optimization of Vector Quantization for Efficient Large Language Model Inference"
 
       - institution: Seoul National University of Science and Technology
         area: Electrical and Information Engineering
@@ -37,80 +40,167 @@ cv:
         end_date: 2025-02
 
     Research Interests:
-      - bullet: AI Accelerators
-      - bullet: Digital System Design
-      - bullet: Deep Learning
+      - bullet: AI accelerator architecture and hardware–software co-design
+      - bullet: Large language model compression, quantization, and efficient Mixture-of-Experts (MoE) inference
+      - bullet: Digital system design and FPGA implementation for on-device AI
 
     Research Experience:
       - company: Intelligent Digital Systems Design Laboratory (IDSL)
-        position: Research Member
-        location: Seoul, Korea
-        start_date: 2024-01
+        position: Graduate Researcher
+        location: SeoulTech
+        start_date: 2025-03
         end_date: present
+        highlights:
+          - Develop ultra-low-bit vector quantization methods for large language models and study how expert routing affects compression accuracy in MoE models.
+          - Design accelerators that operate on quantized weights. Implement the datapath in RTL, synthesize the design, and evaluate area, throughput, and energy efficiency.
+
+      - company: Intelligent Digital Systems Design Laboratory (IDSL)
+        position: Undergraduate Researcher
+        location: SeoulTech
+        start_date: 2024-01
+        end_date: 2025-02
+        highlights:
+          - Developed hardware-friendly quantization methods for convolutional neural networks and optimized FPGA accelerators for object detection.
+          - Evaluated how changes in precision affected computation, memory use, and energy efficiency on edge devices.
+
+    Technical Skills:
+      - label: Programming and frameworks
+        details: Python, Verilog HDL, PyTorch, Hugging Face Transformers
+      - label: Model architectures
+        details: CNNs, Transformers, large language models, MoE models, vision-language models
+      - label: Compression
+        details: Post-training quantization (PTQ), vector and mixed-precision quantization, GPTQ
+      - label: Optimization
+        details: LoRA, Hadamard rotation, hardware optimization for quantized inference
+      - label: Hardware design
+        details: RTL design, FPGA prototyping, digital system design, logic synthesis
+      - label: Hardware evaluation
+        details: Area, power, energy efficiency, and throughput analysis
+      - label: EDA tools
+        details: Synopsys Design Compiler, Synopsys VCS, Xilinx Vivado
+      - label: Deployment and evaluation
+        details: ONNX, TensorRT, LM Evaluation Harness, perplexity and zero-shot evaluation
+      - label: GPU computing
+        details: CUDA, multi-GPU inference, GPU profiling
+      - label: Development
+        details: Linux, Git, VS Code, SSH
+
+    International Journal Publications:
+      - title: "Towards Efficient Language Giants: A Comprehensive Survey on Structural Optimizations and Compression Techniques for Large Language Models"
+        authors: [Gilhyeon Lee, Seonggeun Kim, "**Dongjun Lee**", Kyungmin Goh, Hyun Kim]
+        journal: "Neural Networks, vol. 201, article 108900"
+        doi: 10.1016/j.neunet.2026.108900
+        date: 2026-09
+        summary: Gilhyeon Lee and Seonggeun Kim contributed equally.
+
+      - title: "AUTO-Accel: A SW/HW Co-Design Framework with Adaptive Unified Buffer Mapping and Power-of-Two Quantization for FPGA-Based Object Detection Accelerators"
+        authors: [Junha Ko, "**Dongjun Lee**", Youngchan Kim, Hyun Kim]
+        journal: "Journal of Real-Time Image Processing, vol. 23, article 7"
+        doi: 10.1007/s11554-025-01796-7
+        date: 2026
+        summary: Junha Ko and Dongjun Lee contributed equally. Published online on November 13, 2025.
+
+    International Conference Publications:
+      - title: "Toward Efficient Deployment of Mixture of Experts Models: Quantization and Compression Analysis"
+        authors: ["**Dongjun Lee**", Jin Shin, Hyun Kim]
+        journal: 2026 International Conference on Electronics, Information, and Communication (ICEIC)
+        doi: 10.1109/ICEIC69189.2026.11386441
+        date: 2026-01
+        summary: Oral presentation in Macao, China
+
+    Domestic Conference Publications:
+      - title: 초저비트 LLM 가중치 양자화를 위한 격자 Code 보정 및 Power-of-Two 기반 Scale 근사 기법
+        authors: ["**이동준**", 구광현, 김현]
+        journal: 2026년도 대한전자공학회 추계학술대회, 포스터 발표
+        date: 2026-11
+
+      - title: MoE 모델의 초저비트 양자화를 위한 Gating-Weighted Expert Scale 보정 기법
+        authors: ["**이동준**", 구광현, 김현]
+        journal: 2026년도 대한전자공학회 하계종합학술대회, 포스터 발표
+        date: 2026-06
+
+      - title: 하드웨어 친화적인 Power-of-Two 스케일 팩터 기반 MobileNetV1 SSD Lite 양자화
+        authors: ["**이동준**", 강범진, 김현]
+        journal: 2025년도 대한전자공학회 하계종합학술대회
+        date: 2025-06
+
+      - title: "Optimization Technique for MobileNet V1 SSD Lite Using Inter-Quartile Range-Based Outlier Detection"
+        authors: ["**Dongjun Lee**", Seungil Lee, Hyun Kim]
+        journal: "The 32nd Korean Conference on Semiconductors (KCS 2025), p. 856"
+        date: 2025-02
+        summary: Outstanding On-site Poster Award, Undergraduate Poster Session
+
+      - title: IQR 정규화를 이용한 SSD 기반 도로장애물 탐지 모델 경량화 방법
+        authors: [고준하, "**이동준**", 최다훈, 구광현, 김현]
+        journal: "2024년도 대한전자공학회 하계종합학술대회, pp. 2427–2429"
+        date: 2024-06
+
+    Intellectual Property:
+      - name: Apparatus for Quantizing Mixture-of-Experts Model and Operating Method Thereof
+        kind: Patent Application
+        summary: 혼합 전문가 모델의 양자화 장치 및 그 동작 방법
+        date: Oct 29, 2026
+        highlights:
+          - 10-2026-0212535 · Patent application, Republic of Korea
+          - Inventors — Hyun Kim, Dongjun Lee, and Jin Shin
+          - Applicant — SeoulTech Industry-Academic Cooperation Foundation
+
+      - name: Ultra-Low-Bit Vector Quantization Software for Reducing Memory Consumption of Mixture-of-Experts Models
+        kind: Software Copyright Registration
+        summary: 혼합 전문가 모델의 메모리 절감을 위한 초저비트 벡터 양자화 프로그램
+        date: Sep 15, 2026
+        highlights:
+          - C-2026-045912 · Software copyright registration, Korea Copyright Commission
+          - Copyright holder — SeoulTech Industry-Academic Cooperation Foundation
+
+    Teaching Experience:
+      - name: Teaching Assistant, Capstone Design
+        date: 2026
+        location: SeoulTech
+        summary: Supported undergraduate engineering teams, tracked project progress, and helped coordinate the course.
+
+      - name: Teaching Assistant, Digital Logic Circuits
+        date: 2025
+        location: SeoulTech
+        summary: Prepared Verilog HDL lab exercises and guided students through digital circuit implementation and simulation.
+
+      - name: Educational Content Developer, RISE Program
+        date: 2025
+        location: SeoulTech
+        summary: Wrote and revised Unit 6 on digital circuit design and implementation tools in response to technical feedback.
+
+    Certifications and Training:
+      - name: Data Scientist Academy and Certificate (DSAC), Level 3 Programmer
+        date: 2025-02
+        summary: Korea Productivity Center (KPC)
+
+      - name: DSAC-M7, AI System Semiconductor Application Specialist Training
+        date: 2025-01
+        summary: Korea Productivity Center (KPC) · ASAT-1 and ASAT-2, 30 hours each
+
+      - name: AMD Xilinx FPGA Application Design
+        date: 2023-11
+        summary: IC Design Education Center (IDEC) · 18 hours
+
+    Leadership and Activities:
+      - name: Laboratory Communications and Public Relations, IDSL
+        location: SeoulTech
+        highlights:
+          - Maintained the laboratory website, publication records, research news, and digital archives.
+          - Managed research presentations on YouTube and coordinated LinkedIn posts with journal publications and conference presentations.
+
+      - name: SeoulTech Running Club (STRC)
+        start_date: 2022-02
+        end_date: 2024-02
+        summary: Participated in group runs and club training sessions.
 
     Awards and Honors:
+      - name: Outstanding On-site Poster Award, Undergraduate Poster Session
+        date: 2025-02-14
+        summary: Awarded at the 32nd Korean Conference on Semiconductors (KCS 2025).
+
       - name: Excellence Award (President's Award), 2024 AI Semiconductor Idea/Design Contest
         date: 2025-01-23
         summary: Awarded to Team Bitracers by the Ministry of Science and ICT.
         highlights:
-          - "Team members: 이동준, 고준하, 박준오, 고경민."
-
-      - name: Outstanding On-site Poster Award, Undergraduate Poster Session
-        date: 2025-02-15
-        summary: Awarded at the 32nd Korean Conference on Semiconductors (KCS 2025).
-
-    International Journal Publications:
-      - title: "AUTO-Accel: A SW/HW Co-Design Framework with Adaptive Unified Buffer Mapping and Power-of-Two Quantization for FPGA-Based Object Detection Accelerators"
-        authors:
-          - Junha Ko
-          - "*Dongjun Lee*"
-          - Youngchan Kim
-          - Hyun Kim
-        journal: "Journal of Real-Time Image Processing, vol. 23, no. 1, pp. 7–21"
-        date: 2025-11
-        summary: Junha Ko and Dongjun Lee contributed equally.
-
-      - title: "Towards Efficient Language Giants: A Comprehensive Survey on Structural Optimizations and Compression Techniques for Large Language Models"
-        authors:
-          - Gilhyeon Lee
-          - Seonggeun Kim
-          - "*Dongjun Lee*"
-          - Kyungmin Goh
-          - Hyun Kim
-        journal: Neural Networks
-
-    International Conference Publications:
-      - title: "Toward Efficient Deployment of Mixture of Experts Models: Quantization and Compression Analysis"
-        authors:
-          - "*Dongjun Lee*"
-          - Jin Shin
-          - Hyun Kim
-        journal: IEEE International Conference on Electronics, Information and Communication (ICEIC 2026)
-        date: 2026-01
-
-    Domestic Conference Publications:
-      - title: IQR 정규화를 이용한 SSD 기반 도로장애물 탐지 모델 경량화 방법
-        authors:
-          - 고준하
-          - "*이동준*"
-          - 최다훈
-          - 구광현
-          - 김현
-        journal: "2024년도 대한전자공학회 하계종합학술대회, pp. 2427–2429"
-        date: 2024-06
-
-      - title: "Optimization Technique for MobileNet V1 SSD Lite Using Inter-Quartile Range-Based Outlier Detection"
-        authors:
-          - "*Dongjun Lee*"
-          - Seungil Lee
-          - Hyun Kim
-        journal: "The 32nd Korean Conference on Semiconductors (KCS 2025), p. 856"
-        date: 2025-02
-
-      - title: 하드웨어 친화적인 Power-of-Two 스케일 팩터 기반 MobileNetV1 SSD Lite 양자화
-        authors:
-          - "*이동준*"
-          - 강범진
-          - 김현
-        journal: 2025년도 대한전자공학회 하계종합학술대회
-        date: 2025-06
+          - Team members — 이동준, 고준하, 박준오, 고경민.

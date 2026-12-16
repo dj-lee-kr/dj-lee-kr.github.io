@@ -8,7 +8,7 @@ nav: false
 <div class="content-detail publication-detail">
   <span class="content-detail-tag publication-detail-tag">NN</span>
   <p class="content-detail-authors publication-detail-authors">Gilhyeon Lee<sup>*</sup>, Seonggeun Kim<sup>*</sup>, <em>Dongjun Lee</em>, Kyungmin Goh, and Hyun Kim</p>
-  <p class="content-detail-meta publication-detail-venue"><em>Neural Networks</em>, vol. 201, pp. 108900, Sep 2026</p>
+  <p class="content-detail-meta publication-detail-venue"><em>Neural Networks</em>, vol. 201, article 108900, Sep 2026</p>
 
   <div class="content-detail-content publication-detail-description" markdown="1">
 
