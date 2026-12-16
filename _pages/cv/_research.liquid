@@ -1,0 +1,83 @@
+{% assign web = site.data.cv_web %}
+{% assign journals = cv.sections['International Journal Publications'] %}
+{% assign conferences = cv.sections['International Conference Publications']
+  | concat: cv.sections['Domestic Conference Publications']
+  | sort: 'date'
+  | reverse
+%}
+{% assign patents = cv.sections['Intellectual Property'] | where: 'kind', 'Patent Application' %}
+{% assign registrations = cv.sections['Intellectual Property'] | where: 'kind', 'Software Copyright Registration' %}
+{% capture choices %}{% endcapture %}
+{% capture panels %}{% endcapture %}
+{% for category in web.categories %}
+  {% assign key = category[0] %}
+  {% case key %}
+    {% when 'journal' %}
+      {% assign entries = journals %}
+    {% when 'conference' %}
+      {% assign entries = conferences %}
+    {% when 'patent' %}
+      {% assign entries = patents %}
+    {% when 'software' %}
+      {% assign entries = registrations %}
+  {% endcase %}
+
+  {% capture choices %}
+    {{ choices }}
+    <button type="button" class="cv-choice" id="cv-{{ key }}" aria-controls="cv-{{ key }}-items" aria-expanded="false">
+      <span class="cv-app">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#cv-icon-{{ key }}"/></svg>
+        <span class="cv-count">{{ entries.size }}</span>
+      </span>
+      <span class="cv-caption">
+        {{ category[1] }}
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" /></svg>
+      </span>
+    </button>
+  {% endcapture %}
+
+  {% capture panels %}
+    {{ panels }}
+    <ul id="cv-{{ key }}-items" class="cv-results" aria-labelledby="cv-{{ key }}" hidden>
+      {% for entry in entries %}
+        {% if entry.kind %}
+          {% assign slug = entry.kind | slugify %}
+          {% assign destination = '/intellectual-property/#' | append: slug %}
+          {% assign date = entry.date | date: '%b %Y' %}
+          {% assign filing = entry.highlights.first | split: ' · ' | first %}
+        {% else %}
+          {% assign paper = site.pages | where: 'title', entry.title | first %}
+          {% assign slug = paper.permalink | split: '/' | last %}
+          {% assign destination = paper.permalink | default: '/publications/' %}
+          {% assign date = entry.date | append: '' %}
+          {% if date.size == 7 %}{% assign date = date | append: '-01' | date: '%b %Y' %}{% endif %}
+        {% endif %}
+        {% assign topic = web.topics[slug] %}
+        {% assign title = entry.title | default: entry.name %}
+        <li>
+          <a href="{{ destination | relative_url }}" title="{{ title | escape }}">
+            <span class="cv-result-main">
+              <span class="cv-result-title">{{ topic.first | default: entry.journal | default: entry.kind }}</span>
+              <span class="cv-result-date">{{ date }}{% if entry.kind %} · {{ filing }}{% endif %}</span>
+            </span>
+            <span class="cv-keywords">
+              {% for keyword in topic offset: 1 %}<span>{{ keyword }}</span>{% else %}{{ title }}{% endfor %}
+            </span>
+            <svg viewBox="0 0 24 24" class="cv-open" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg>
+            <span class="sr-only">{{ title }}</span>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% endcapture %}
+{% endfor %}
+
+<section id="publications-ip" class="cv-research" aria-label="Publications &amp; IP">
+  <h2>Publications &amp; IP</h2>
+  <div class="cv-choices">{{ choices }}</div>
+  {{ panels }}
+  <noscript>
+    <a href="{{ '/publications/' | relative_url }}">Publications</a> ·
+    <a href="{{ '/intellectual-property/' | relative_url }}">Intellectual Property</a>
+  </noscript>
+</section>

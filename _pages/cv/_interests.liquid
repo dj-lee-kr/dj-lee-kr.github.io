@@ -1,0 +1,61 @@
+{% assign interests = site.data.cv_web.interests %}
+<div class="cv-choices cv-interests">
+  {% for interest in interests %}
+    {% assign key = interest[0] %}
+    <button type="button" id="cv-{{ key }}" class="cv-choice" aria-expanded="false" aria-controls="cv-{{ key }}-items">
+      <span class="cv-app">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          {% case key %}
+            {% when 'optimization' %}
+              <g stroke="#5684de" stroke-width="4" stroke-linecap="round">
+                <path d="M6 11h36M6 24h36M6 37h36"/>
+              </g>
+              <g fill="#fff" stroke="#3665c9" stroke-width="3">
+                <circle class="cv-knob" cx="15" cy="11" r="5.4"/>
+                <circle class="cv-knob" cx="32" cy="24" r="5.4" fill="#ffd16c"/>
+                <circle class="cv-knob" cx="18" cy="37" r="5.4"/>
+              </g>
+            {% when 'accelerator' %}
+              <path d="M15 3v6m9-6v6m9-6v6M15 39v6m9-6v6m9-6v6M3 15h6m-6 9h6m-6 9h6m30-18h6m-6 9h6m-6 9h6" stroke="#8061c7" stroke-width="3.5" stroke-linecap="round"/>
+              <rect x="7" y="7" width="34" height="34" rx="7" fill="#7652c9"/>
+              <rect x="11" y="11" width="26" height="26" rx="4" fill="#9f7cf1"/>
+              <path class="cv-bolt" d="M26 12 15 26h8l-1 10 11-15h-8Z" fill="#fff0a6" stroke="#fff0a6" stroke-width="1.5" stroke-linejoin="round"/>
+            {% when 'systems' %}
+              <g stroke-width="3" stroke-linejoin="round">
+                <path class="cv-layer" d="m24 23 19 9-19 10-19-10Z" fill="#148475" stroke="#148475"/>
+                <path d="m24 15 19 9-19 10L5 24Z" fill="#43b6a4" stroke="#dcfff6"/>
+                <g class="cv-layer">
+                  <path d="m24 6 19 9-19 10L5 15Z" fill="#62d4b7" stroke="#edfffa"/>
+                  <path d="m17 15 6 3 9-5" stroke="#126f60" stroke-linecap="round" fill="none"/>
+                </g>
+              </g>
+          {% endcase %}
+        </svg>
+      </span>
+      <span class="cv-caption">
+        {{ interest[1].title }}
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path d="m4 6 4 4 4-4"/>
+        </svg>
+      </span>
+    </button>
+  {% endfor %}
+</div>
+{% for interest in interests %}
+  <ul class="cv-related" id="cv-{{ interest[0] }}-items" aria-labelledby="cv-{{ interest[0] }}" hidden>
+    {% for slug in interest[1].papers %}
+      {% assign topic = site.data.cv_web.topics[slug] %}
+      {% assign url = '/publications/' | append: slug | append: '/' %}
+      {% assign paper = site.pages | where: 'permalink', url | first %}
+      <li>
+        <a href="{{ url | relative_url }}" title="{{ paper.title | escape }}">
+          <span>{{ topic.first }}</span>
+          {{ topic | slice: 1, 3 | join: ' · ' }}
+          <svg viewBox="0 0 24 24" class="cv-open" aria-hidden="true">
+            <path d="M6 18 18 6M7 6h11v11"/>
+          </svg>
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+{% endfor %}

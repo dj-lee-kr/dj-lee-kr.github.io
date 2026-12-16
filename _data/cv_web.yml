@@ -1,0 +1,43 @@
+# Short labels for the interactive CV. Paper keys match the site's publication permalinks.
+categories:
+  journal: Journal
+  conference: Conference
+  patent: Patent
+  software: SW IP
+
+topics:
+  lee2026languagegiants: [Neural Networks, LLM compression, Structural optimization]
+  ko2026autoaccel: [Journal of Real-Time Image Processing, AUTO-Accel, FPGA, Object detection]
+  lee2026latticecode: [IEIE Fall, Lattice codes, Power-of-two scales]
+  lee2026gatingweighted: [IEIE Summer, MoE quantization, Gating weights]
+  lee2026moedeployment: [ICEIC, Mixture of Experts, Model compression]
+  lee2025poweroftwo: [IEIE Summer, MobileNetV1 SSD Lite, Power-of-two quantization]
+  lee2025mobilenet: [KCS, MobileNet V1 SSD Lite, Outlier detection]
+  ko2024iqr: [IEIE Summer, IQR normalization, Road obstacle detection]
+  patent-application: [Patent application, Mixture of Experts, Quantization]
+  software-copyright-registration: [Software copyright registration, Vector quantization, Memory reduction]
+
+# Representative work for each interest. Select a topic to open these papers.
+interests:
+  optimization:
+    title: AI Optimization
+    papers: [lee2026latticecode, lee2026gatingweighted]
+  accelerator:
+    title: AI Accelerator
+    papers: [ko2026autoaccel, lee2025poweroftwo]
+  systems:
+    title: Efficient AI Systems
+    papers: [lee2026languagegiants, lee2026moedeployment]
+
+# Display label and a short hint for each interactive skill.
+tools:
+  Software:
+    python: [Python, Research scripts]
+    pytorch: [PyTorch, Deep learning]
+    huggingface: [Hugging Face, Transformers]
+    nvidia: [CUDA, GPU computing]
+  Hardware:
+    verilog: [Verilog HDL, RTL design]
+    fpga: [FPGA, Hardware prototyping]
+    amd: [Vivado, FPGA implementation]
+    synthesis: [Design Compiler, Logic synthesis]

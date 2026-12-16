@@ -26,8 +26,10 @@ nav_order: 5
                   <span class="badge" title="{{ record.kind }}">{{ record.kind | split: " " | first }}</span>
                 </div>
                 <div class="col-sm-8">
-                  <h3 class="title">{{ record.name }}</h3>
-                  <div class="author" lang="ko">{{ record.summary }}</div>
+                  <h3 class="title">
+                    <span lang="en">{{ record.name }}</span>
+                    {% if record.summary %}<span lang="ko">{{ record.summary }}</span>{% endif %}
+                  </h3>
                   <div class="periodical">
                     <em>{{ filing.last }}</em> · <span>{{ filing.first }}</span> ·
                     <time datetime="{{ record.date | date: '%Y-%m-%d' }}">{{ record.date }}</time>
