@@ -314,7 +314,9 @@ function startSite() {
   document.addEventListener("focusin", (e) => {
     if (!bar.contains(e.target) && menu.classList.contains("open")) openMenu(false);
   });
-  matchMedia("(min-width:1024px)").addEventListener("change", () => openMenu(false));
+  matchMedia("(min-width:1024px)").addEventListener("change", (event) => {
+    if (event.matches) openMenu(false);
+  });
   $("#top").onclick = goTop;
   $(".skip").onclick = (e) => {
     e.preventDefault();
@@ -362,7 +364,9 @@ function startSite() {
   if (published) {
     bindPage();
     updateBar();
-    window.addEventListener("pageshow", () => openMenu(false));
+    window.addEventListener("pageshow", (event) => {
+      if (event.persisted) openMenu(false);
+    });
     return;
   }
   window.addEventListener("hashchange", render);

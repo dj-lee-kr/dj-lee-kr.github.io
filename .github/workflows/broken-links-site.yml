@@ -47,7 +47,7 @@ jobs:
       - name: Render portfolio pages
         run: node _preview/dongjun/publish.js
       - name: Link Checker 🔗
-        uses: lycheeverse/lychee-action@v2.0.2
+        uses: lycheeverse/lychee-action@v2.9.0
         with:
           fail: true
           # only check local links
