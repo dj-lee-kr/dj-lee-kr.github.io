@@ -1,0 +1,74 @@
+{
+  "lee2026latticecode": {
+    "summary": "대규모 언어 모델의 가중치를 2비트로 압축하면 계층을 거치면서 예측 오차가 쌓인다. 앞선 계층의 오차와 출력 민감도를 반영해 격자 코드를 보정하고, 스케일 곱셈을 시프트와 덧셈으로 바꿨다. 추가 학습 없이 Llama-3-8B의 퍼플렉서티 증가폭을 0.006으로 억제하면서 스케일 연산기 면적을 줄였다.",
+    "headline": "스케일 연산기 면적 14.3% 감소",
+    "result": "NanGate 45 nm로 합성한 연산기를 FP32 스케일 방식과 비교했다. WikiText-2에서 측정한 퍼플렉서티(PPL)는 Llama-2-7B가 6.57, Llama-3-8B가 8.99였다.",
+    "question": "왜 세 항을 사용했나?",
+    "method": "가중치 8개를 하나의 16비트 격자 코드로 묶고 스케일을 2의 거듭제곱 항의 합으로 근사했다. 두 항만 쓰면 면적은 42.3% 줄지만 PPL이 0.22 올라, 예측 성능을 더 잘 보존하는 세 항을 선택했다.",
+    "caption": "세 항에서 네 항으로 늘리면 PPL은 0.002 낮아지지만 연산기 면적은 35% 늘어난다.",
+    "width": 460
+  },
+  "lee2026languagegiants": {
+    "summary": "Running a large language model on a device can strain both memory and computing capacity. This survey compares changes to Transformer architecture with five approaches to compressing trained models. It shows how to choose and combine techniques based on the memory available, the time allowed per token and the accuracy the application needs.",
+    "headline": "Which LLM optimization fits the device?",
+    "result": "If the weights exceed device memory, quantization reduces the number of bits per weight. Parameter sharing lets several layers reuse one set of weights.",
+    "question": "What if long sequences slow inference?",
+    "method": "Changing how attention processes a sequence can reduce the work per token. The survey also examines feed-forward networks, normalization and positional encoding.",
+    "caption": "Five ways to compress a model, from pruning individual weights to sharing entire layers.",
+    "width": 570
+  },
+  "lee2026gatingweighted": {
+    "summary": "혼합 전문가(MoE) 모델에서는 같은 크기의 양자화 오차도 라우터가 각 전문가에 부여한 가중치에 따라 최종 출력에 미치는 영향이 달라진다. 이 차이를 반영해 전문가별 스케일을 보정하는 GESC를 제안했다. 가중치 2비트, 활성값 16비트 조건에서 두 모델 모두 퍼플렉서티가 낮아지고 7개 과제의 평균 정확도가 높아졌다.",
+    "headline": "2비트 MoE의 예측 오차 감소",
+    "result": "Qwen2-MoE-57B의 퍼플렉서티(PPL)는 10.29에서 7.59로, DeepSeek-V2-Lite는 9.03에서 7.38로 낮아졌다. 평균 제로샷 정확도는 각각 2.48%p와 3.58%p 올랐다.",
+    "question": "어떤 오차를 먼저 줄였나?",
+    "method": "라우팅 가중치가 큰 전문가의 출력 오차에 더 큰 비중을 뒀다. 보정한 스케일을 양자화된 가중치에 미리 반영해 추론 중에 별도 곱셈이 필요 없도록 했다.",
+    "caption": "13번 전문가의 상대 손실은 라우팅 가중치를 반영하면 1.0에서 약 0.6으로 낮아진다.",
+    "width": 560
+  },
+  "lee2026moedeployment": {
+    "summary": "Expert weights occupy 13.92 GB of the 14.28 GB Switch-Transformer Base-128 model. We compressed those weights to three possible values and compared two ways to encode them. Dictionary coding produced a slightly larger file than Huffman coding, but reconstructed the weights in less than a second before inference.",
+    "headline": "From 14.28 GB to 1.19 GB",
+    "result": "The dictionary encoding took 0.72 seconds to unpack. Huffman coding saved a further 0.13 GB, but took 2,479 seconds to unpack in our implementation.",
+    "question": "How did quantization affect predictions?",
+    "method": "On WikiText-2, GPTQ reduced loss from 4.27 with simple rounding to 2.27 by compensating for quantization errors. The original FP16 model scored 1.97.",
+    "caption": "Both encodings store the same ternary weights. The bars show total model size.",
+    "width": 495
+  },
+  "ko2026autoaccel": {
+    "summary": "AUTO-Accel reduces memory transfers and simplifies arithmetic for object detection on an FPGA. It combines a shared on-chip buffer with tiled processing and power-of-two scaling. Together these techniques let MobileNetV1 SSD Lite process more than 60 frames per second at 5.5 W.",
+    "headline": "63.26 frames per second at 5.5 W",
+    "result": "We tested the 8-bit detector on a Xilinx ZCU102 FPGA at 200 MHz. With 256 × 256 inputs, it processed 11.50 frames per second per watt.",
+    "question": "How does the buffer adapt?",
+    "method": "Early layers use the shared buffer for large feature maps. Later layers reuse it for weights. Processing tiles on chip reduces memory transfers, while power-of-two scaling replaces multiplications with shifts and additions.",
+    "caption": "The striped region switches from activation storage (left) to weight storage (right).",
+    "width": 490
+  },
+  "lee2025poweroftwo": {
+    "summary": "엣지 기기에서 객체를 탐지할 때 양자화된 값의 크기를 조절하는 곱셈은 하드웨어에 부담을 준다. 이 연구에서는 역양자화와 재양자화를 하나로 합치고, 스케일을 2의 거듭제곱 여러 항의 합으로 표현했다. 시프트와 덧셈만으로 스케일을 적용하면서도 8비트 모델의 탐지 성능을 FP32 모델에 가깝게 유지했다.",
+    "headline": "8비트 객체 탐지 mAP 12.03%p 향상",
+    "result": "PASCAL VOC에서 MobileNetV1 SSD Lite를 평가했다. 가중치와 활성값을 모두 8비트로 설정했을 때 평균 정밀도(mAP)는 단일 항 방식의 51.24%에서 63.27%로 올랐다.",
+    "question": "여러 항을 더하는 이유",
+    "method": "한 항만 쓰면 표현할 수 있는 값 사이의 간격이 넓다. APoT 방식은 목표 스케일과 현재 근삿값의 차이를 줄이는 항을 하나씩 더해 이 간격을 좁힌다.",
+    "caption": "APoT를 적용한 8비트 모델과 FP32 모델의 mAP 차이는 0.74%p다.",
+    "width": 495
+  },
+  "lee2025mobilenet": {
+    "summary": "A few extreme weights can stretch the range of a four-bit quantizer, leaving too few levels to distinguish most weights. We used the interquartile range to identify these outliers in MobileNetV1 SSD Lite. Keeping only the outliers in full precision recovered most of the detection accuracy lost to four-bit quantization.",
+    "headline": "Keeping outliers in FP32 raised accuracy to 58.42%",
+    "result": "On our four-class dataset, accuracy was 40.94% with every weight at four bits. The mixed-precision detector came within 1.03 percentage points of the FP32 model’s 59.45%.",
+    "question": "Which weights stayed in FP32?",
+    "method": "We kept weights more than 1.5 interquartile ranges below the first quartile or above the third. The remaining weights used four bits and activations used eight.",
+    "caption": "The outer regions keep full precision. The middle region uses four bits per weight.",
+    "width": 385
+  },
+  "ko2024iqr": {
+    "summary": "도로 장애물 탐지 모델을 4비트로 줄이면 소수의 극단값 때문에 나머지 값의 작은 차이가 사라질 수 있다. 이를 줄이기 위해 가중치와 활성값을 중앙값과 사분위 범위(IQR)로 정규화한 뒤 양자화했다. 자체 데이터셋에서 기본 정수 양자화보다 탐지 정확도가 높아졌고, 특히 4비트에서 개선 폭이 컸다.",
+    "headline": "4비트 탐지 정확도 36.84% → 78.20%",
+    "result": "MobileNetV1 SSD Lite에 IQR 정규화를 적용했을 때 4비트 모델의 정확도는 41.36%p 올랐다. 8비트 모델은 83.42%에서 84.28%로 0.86%p 올랐다.",
+    "question": "극단값의 영향을 줄이는 방법",
+    "method": "4비트로는 16개 값만 표현할 수 있어 극단값이 범위를 넓히면 중앙의 값들을 구분하기 어렵다. 각 값에서 중앙값을 빼고 가운데 50%의 폭인 IQR로 나눠 이 영향을 줄였다.",
+    "caption": "W4A4는 가중치와 활성값을 각각 4비트로 표현한 조건이다.",
+    "width": 495
+  }
+}

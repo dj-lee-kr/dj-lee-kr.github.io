@@ -6,6 +6,7 @@ on:
       - master
       - main
     paths:
+      - "_preview/dongjun/**"
       - "assets/**"
       - "**.bib"
       - "**.html"
@@ -33,6 +34,7 @@ on:
       - master
       - main
     paths:
+      - "_preview/dongjun/**"
       - "assets/**"
       - "**.bib"
       - "**.html"
@@ -94,13 +96,15 @@ jobs:
       - name: Install and Build 🔧
         run: |
           sudo apt-get update && sudo apt-get install -y imagemagick
-          pip3 install --upgrade nbconvert
+          pip3 install --upgrade nbconvert "Markdown>=3.7,<4" "PyYAML>=6,<7"
           export JEKYLL_ENV=production
           bundle exec jekyll build
       - name: Purge unused CSS 🧹
         run: |
           npm install -g purgecss
           purgecss -c purgecss.config.js
+      - name: Render portfolio pages
+        run: node _preview/dongjun/publish.js
       - name: Deploy 🚀
         if: github.event_name != 'pull_request'
         uses: JamesIves/github-pages-deploy-action@v4

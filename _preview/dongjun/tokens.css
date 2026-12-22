@@ -1,0 +1,41 @@
+/* Interface values selected from the local Dembrandt typography and spacing study. */
+:root {
+  --dm-theme-surface-surface: #ffffff;
+  --dm-theme-surface-surface-container: #f8f9fc;
+  --dm-theme-outline-outline: rgba(33, 34, 38, 0.12);
+  --dm-ai-brand-blue: #3186ff;
+  --dm-radius-pill: 9999px;
+  --dm-card-radius: 24px;
+  --dm-duration-200: 200ms;
+  --dm-button-padding: 12px 24px;
+  --dm-button-compact-padding: 8px 16px;
+  --dm-button-gap: 8px;
+  --dm-button-secondary-surface: rgba(18, 19, 23, 0.18);
+  --dm-button-secondary-blur: blur(6px);
+  --dm-container-max: 1440px;
+  --dm-grid-inset: 28px;
+  --dm-grid-gap: 28px;
+  --dm-actions-direction: column;
+}
+@media (min-width: 768px) {
+  :root {
+    --dm-actions-direction: row;
+  }
+}
+@media (min-width: 1024px) {
+  :root {
+    --dm-grid-inset: 40px;
+    --dm-grid-gap: 40px;
+  }
+}
+@media (min-width: 1280px) {
+  :root {
+    --dm-grid-inset: 72px;
+    --dm-grid-gap: 48px;
+  }
+}
+@media (min-width: 1728px) {
+  :root {
+    --dm-grid-gap: 64px;
+  }
+}
