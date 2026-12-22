@@ -12,12 +12,6 @@
   const filePreview = location.protocol === "file:";
   const accessKey = form.elements.access_key.value.trim();
 
-  if (typeof portfolio !== "undefined") {
-    const { cv } = portfolio;
-    address.textContent = cv.email;
-    document.getElementById("contact-school").textContent = cv.sections.Education[0].institution;
-    document.getElementById("contact-location").textContent = cv.location;
-  }
   const recipient = address.textContent.trim();
 
   let resetCopy;
@@ -96,12 +90,11 @@
           subject: "[dj-lee-kr] " + subject,
         }),
       });
-      const result = await response.json();
-      if (response.ok && result.success === true) {
+      if (response.status === 429) {
+        status.textContent = "Too many requests. Please try again later. Your draft is still here.";
+      } else if (response.ok && (await response.json()).success === true) {
         form.reset();
         status.textContent = "Thank you! Your message was submitted.";
-      } else if (response.status === 429) {
-        status.textContent = "Too many requests. Please try again later. Your draft is still here.";
       } else {
         status.textContent = "Your message couldn’t be sent. Your draft is still here. Please try again later.";
       }

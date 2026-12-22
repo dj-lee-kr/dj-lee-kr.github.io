@@ -13,13 +13,9 @@
     <meta property="og:image" content="https://dj-lee-kr.github.io/assets/img/dongjun_profile_nobg.png" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.web3forms.com; form-action https://api.web3forms.com; object-src 'none'; base-uri 'none'"/>
     <link rel="icon" href="/assets/img/logo_djlee_short.png" />
-    <link rel="stylesheet" href="/assets/portfolio/tokens.css?v=7985c4ef160d" />
-    <link rel="stylesheet" href="/assets/portfolio/style.css?v=7985c4ef160d" />
-    
-    
-    
-    
-  <script defer src="/assets/portfolio/site.js?v=7985c4ef160d"></script></head>
+    <link rel="stylesheet" href="/assets/portfolio/tokens.css?v=f11cb4bbf839" />
+    <link rel="stylesheet" href="/assets/portfolio/style.css?v=f11cb4bbf839" />
+  <script defer src="/assets/portfolio/site.js?v=f11cb4bbf839"></script></head>
   <body>
     <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
       <symbol id="copy" viewBox="0 0 24 24">
@@ -66,13 +62,10 @@
       <div id="inside" class="wrap inner"><article class="detail publication-detail">
       <div class="paper-trail"><a class="icon-link back" href="/publications/"><svg aria-hidden="true"><use href="#forward"/></svg> Publications</a><span class="meta">IEIE · 2026</span></div><h1 lang="ko">MoE 모델의 초저비트 양자화를 위한 Gating-Weighted Expert Scale 보정 기법</h1>
       <div class="byline"><p><em>이동준</em>, 구광현, 김현</p><p><em>2026년도 대한전자공학회 하계종합학술대회</em>, Jun 2026</p></div>
-        <div class="actions"><a class="pill small" href="/assets/pdf/publications/lee2026gatingweighted-paper.pdf" target="_blank" rel="noopener" title="Open in a new tab">PDF <svg aria-hidden="true"><use href="#external"/></svg></a><a class="pill small" href="/assets/pdf/publications/lee2026gatingweighted-slides.pdf" target="_blank" rel="noopener" title="Open in a new tab">Poster <svg aria-hidden="true"><use href="#external"/></svg></a></div>
-      
+      <div class="actions"><a class="pill small" href="/assets/pdf/publications/lee2026gatingweighted-paper.pdf" target="_blank" rel="noopener" title="Open in a new tab">PDF <svg aria-hidden="true"><use href="#external"/></svg></a><a class="pill small" href="/assets/pdf/publications/lee2026gatingweighted-slides.pdf" target="_blank" rel="noopener" title="Open in a new tab">Poster <svg aria-hidden="true"><use href="#external"/></svg></a></div>
       <div class="paper-body" lang="ko"><section class="paper-summary prose"><h2>연구 요약</h2><p>혼합 전문가(MoE) 모델에서는 같은 크기의 양자화 오차도 라우터가 각 전문가에 부여한 가중치에 따라 최종 출력에 미치는 영향이 달라진다. 이 차이를 반영해 전문가별 스케일을 보정하는 GESC를 제안했다. 가중치 2비트, 활성값 16비트 조건에서 두 모델 모두 퍼플렉서티가 낮아지고 7개 과제의 평균 정확도가 높아졌다.</p></section><div class="prose" lang="ko"><h2>2비트 MoE의 예측 오차 감소</h2><p>Qwen2-MoE-57B의 퍼플렉서티(PPL)는 10.29에서 7.59로, DeepSeek-V2-Lite는 9.03에서 7.38로 낮아졌다. 평균 제로샷 정확도는 각각 2.48%p와 3.58%p 올랐다.</p><h3>어떤 오차를 먼저 줄였나?</h3><p>라우팅 가중치가 큰 전문가의 출력 오차에 더 큰 비중을 뒀다. 보정한 스케일을 양자화된 가중치에 미리 반영해 추론 중에 별도 곱셈이 필요 없도록 했다.</p></div><figure style="--figure-width:560px"><button class="zoom" aria-label="그림 확대" popovertarget="figure-0"><img width="1281" height="486" src="/assets/img/research/lee2026gatingweighted.png" alt="전문가별 양자화 오차와 라우팅 가중치를 반영한 오차를 비교한 선 그래프"><svg aria-hidden="true"><use href="#magnify"/></svg></button>
         <div class="enlarged" popover id="figure-0"><button popovertarget="figure-0" aria-label="닫기"><img width="1281" height="486" src="/assets/img/research/lee2026gatingweighted.png" alt="전문가별 양자화 오차와 라우팅 가중치를 반영한 오차를 비교한 선 그래프"><svg aria-hidden="true"><use href="#close"/></svg></button></div><figcaption><span>그림 1.</span> 13번 전문가의 상대 손실은 라우팅 가중치를 반영하면 1.0에서 약 0.6으로 낮아진다.</figcaption></figure></div>
-      
-      <div class="actions end"><a class="pill small back" href="/publications/"><svg aria-hidden="true"><use href="#forward"/></svg> Back to Publications</a></div>
-      </article></div>
+      <div class="actions end"><a class="pill small back" href="/publications/"><svg aria-hidden="true"><use href="#forward"/></svg> Back to Publications</a></div></article></div>
     </main>
     <footer>
       <div class="wrap">

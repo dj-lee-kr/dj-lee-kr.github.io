@@ -89,15 +89,9 @@
     gl.uniform1f(time, elapsed);
     gl.drawArrays(gl.POINTS, 0, count);
   }
-  function resize() {
-    const w = canvas.clientWidth,
-      h = canvas.clientHeight;
-    if (!w || !h || lost || gl.isContextLost()) return;
-    const scale = Math.min(devicePixelRatio, 2, 2350 / w);
-    canvas.width = Math.round(w * scale);
-    canvas.height = Math.round(h * scale);
-    const rows = w < 700 ? 108 : 176;
-    const steps = w < 700 ? 760 : 1320;
+  function uploadPoints(rows, steps) {
+    // Viewport changes within a breakpoint only affect the shader uniforms.
+    if (count === rows * steps) return;
     count = rows * steps;
     const points = new Float32Array(count * 4);
     let seed = 2607;
@@ -110,6 +104,16 @@
       points[4 * i + 3] = random() * 2 - 1;
     }
     gl.bufferData(gl.ARRAY_BUFFER, points, gl.STATIC_DRAW);
+  }
+  function resize() {
+    const w = canvas.clientWidth,
+      h = canvas.clientHeight;
+    if (!w || !h || lost || gl.isContextLost()) return;
+    const scale = Math.min(devicePixelRatio, 2, 2350 / w);
+    canvas.width = Math.round(w * scale);
+    canvas.height = Math.round(h * scale);
+    if (w < 700) uploadPoints(108, 760);
+    else uploadPoints(176, 1320);
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.uniform1f(density, scale * Math.max(0.75, Math.min(1.45, w / 1400)));
     gl.uniform1f(aspect, w / h);

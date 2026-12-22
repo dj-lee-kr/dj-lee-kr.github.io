@@ -13,13 +13,9 @@
     <meta property="og:image" content="https://dj-lee-kr.github.io/assets/img/dongjun_profile_nobg.png" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.web3forms.com; form-action https://api.web3forms.com; object-src 'none'; base-uri 'none'"/>
     <link rel="icon" href="/assets/img/logo_djlee_short.png" />
-    <link rel="stylesheet" href="/assets/portfolio/tokens.css?v=7985c4ef160d" />
-    <link rel="stylesheet" href="/assets/portfolio/style.css?v=7985c4ef160d" />
-    
-    
-    
-    
-  <script defer src="/assets/portfolio/site.js?v=7985c4ef160d"></script></head>
+    <link rel="stylesheet" href="/assets/portfolio/tokens.css?v=f11cb4bbf839" />
+    <link rel="stylesheet" href="/assets/portfolio/style.css?v=f11cb4bbf839" />
+  <script defer src="/assets/portfolio/site.js?v=f11cb4bbf839"></script></head>
   <body>
     <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
       <symbol id="copy" viewBox="0 0 24 24">
@@ -66,13 +62,10 @@
       <div id="inside" class="wrap inner"><article class="detail publication-detail">
       <div class="paper-trail"><a class="icon-link back" href="/publications/"><svg aria-hidden="true"><use href="#forward"/></svg> Publications</a><span class="meta">JRTIP · 2026</span></div><h1 lang="en">AUTO-Accel: A SW/HW Co-Design Framework with Adaptive Unified Buffer Mapping and Power-of-Two Quantization for FPGA-Based Object Detection Accelerators</h1>
       <div class="byline"><p>Junha Ko<sup>*</sup>, <em>Dongjun Lee</em><sup>*</sup>, Youngchan Kim, and Hyun Kim</p><p><em>Journal of Real-Time Image Processing</em>, vol. 23, article 7, 2026 · Published online November 13, 2025</p><small>* Co-first authors</small></div>
-        <div class="actions"><a class="pill small" href="/assets/pdf/publications/ko2026autoaccel-paper.pdf" target="_blank" rel="noopener" title="Open in a new tab">PDF <svg aria-hidden="true"><use href="#external"/></svg></a><a class="pill small" href="https://link.springer.com/article/10.1007/s11554-025-01796-7" target="_blank" rel="noopener" title="Open in a new tab">Publisher <svg aria-hidden="true"><use href="#external"/></svg></a></div>
-      
+      <div class="actions"><a class="pill small" href="/assets/pdf/publications/ko2026autoaccel-paper.pdf" target="_blank" rel="noopener" title="Open in a new tab">PDF <svg aria-hidden="true"><use href="#external"/></svg></a><a class="pill small" href="https://link.springer.com/article/10.1007/s11554-025-01796-7" target="_blank" rel="noopener" title="Open in a new tab">Publisher <svg aria-hidden="true"><use href="#external"/></svg></a></div>
       <div class="paper-body" lang="en"><section class="paper-summary prose"><h2>Summary</h2><p>AUTO-Accel reduces memory transfers and simplifies arithmetic for object detection on an FPGA. It combines a shared on-chip buffer with tiled processing and power-of-two scaling. Together these techniques let MobileNetV1 SSD Lite process more than 60 frames per second at 5.5 W.</p></section><div class="prose" lang="en"><h2>63.26 frames per second at 5.5 W</h2><p>We tested the 8-bit detector on a Xilinx ZCU102 FPGA at 200 MHz. With 256 × 256 inputs, it processed 11.50 frames per second per watt.</p><h3>How does the buffer adapt?</h3><p>Early layers use the shared buffer for large feature maps. Later layers reuse it for weights. Processing tiles on chip reduces memory transfers, while power-of-two scaling replaces multiplications with shifts and additions.</p></div><figure style="--figure-width:490px"><button class="zoom" aria-label="Enlarge figure" popovertarget="figure-0"><img width="1281" height="620" src="/assets/img/research/ko2026autoaccel.png" alt="The adaptive buffer extends activation storage for high-resolution layers and weight storage for low-resolution layers."><svg aria-hidden="true"><use href="#magnify"/></svg></button>
         <div class="enlarged" popover id="figure-0"><button popovertarget="figure-0" aria-label="Close"><img width="1281" height="620" src="/assets/img/research/ko2026autoaccel.png" alt="The adaptive buffer extends activation storage for high-resolution layers and weight storage for low-resolution layers."><svg aria-hidden="true"><use href="#close"/></svg></button></div><figcaption><span>Figure 1.</span> The striped region switches from activation storage (left) to weight storage (right).</figcaption></figure></div>
-      
-      <div class="actions end"><a class="pill small back" href="/publications/"><svg aria-hidden="true"><use href="#forward"/></svg> Back to Publications</a></div>
-      </article></div>
+      <div class="actions end"><a class="pill small back" href="/publications/"><svg aria-hidden="true"><use href="#forward"/></svg> Back to Publications</a></div></article></div>
     </main>
     <footer>
       <div class="wrap">

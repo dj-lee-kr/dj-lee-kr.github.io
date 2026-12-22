@@ -13,13 +13,9 @@
     <meta property="og:image" content="https://dj-lee-kr.github.io/assets/img/dongjun_profile_nobg.png" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.web3forms.com; form-action https://api.web3forms.com; object-src 'none'; base-uri 'none'"/>
     <link rel="icon" href="/assets/img/logo_djlee_short.png" />
-    <link rel="stylesheet" href="/assets/portfolio/tokens.css?v=7985c4ef160d" />
-    <link rel="stylesheet" href="/assets/portfolio/style.css?v=7985c4ef160d" />
-    
-    
-    
-    
-  <script defer src="/assets/portfolio/site.js?v=7985c4ef160d"></script></head>
+    <link rel="stylesheet" href="/assets/portfolio/tokens.css?v=f11cb4bbf839" />
+    <link rel="stylesheet" href="/assets/portfolio/style.css?v=f11cb4bbf839" />
+  <script defer src="/assets/portfolio/site.js?v=f11cb4bbf839"></script></head>
   <body>
     <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
       <symbol id="copy" viewBox="0 0 24 24">
@@ -66,15 +62,12 @@
       <div id="inside" class="wrap inner"><article class="detail publication-detail">
       <div class="paper-trail"><a class="icon-link back" href="/publications/"><svg aria-hidden="true"><use href="#forward"/></svg> Publications</a><span class="meta">IEIE · 2024</span></div><h1 lang="ko">IQR 정규화를 이용한 SSD 기반 도로장애물 탐지 모델 경량화 방법</h1>
       <div class="byline"><p>고준하<sup>*</sup>, <em>이동준</em><sup>*</sup>, 최다훈<sup>*</sup>, 구광현, 김현</p><p><em>2024년도 대한전자공학회 하계종합학술대회</em>, Jun 2024</p><small>* 공동 1저자</small></div>
-        <div class="actions"><a class="pill small" href="/assets/pdf/publications/ko2024iqr-paper.pdf" target="_blank" rel="noopener" title="Open in a new tab">PDF <svg aria-hidden="true"><use href="#external"/></svg></a><a class="pill small" href="/assets/pdf/publications/ko2024iqr-slides.pdf" target="_blank" rel="noopener" title="Open in a new tab">Poster <svg aria-hidden="true"><use href="#external"/></svg></a><a class="pill small" href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11891036" target="_blank" rel="noopener" title="Open in a new tab">Publisher <svg aria-hidden="true"><use href="#external"/></svg></a></div>
-      
+      <div class="actions"><a class="pill small" href="/assets/pdf/publications/ko2024iqr-paper.pdf" target="_blank" rel="noopener" title="Open in a new tab">PDF <svg aria-hidden="true"><use href="#external"/></svg></a><a class="pill small" href="/assets/pdf/publications/ko2024iqr-slides.pdf" target="_blank" rel="noopener" title="Open in a new tab">Poster <svg aria-hidden="true"><use href="#external"/></svg></a><a class="pill small" href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11891036" target="_blank" rel="noopener" title="Open in a new tab">Publisher <svg aria-hidden="true"><use href="#external"/></svg></a></div>
       <div class="paper-body" lang="ko"><section class="paper-summary prose"><h2>연구 요약</h2><p>도로 장애물 탐지 모델을 4비트로 줄이면 소수의 극단값 때문에 나머지 값의 작은 차이가 사라질 수 있다. 이를 줄이기 위해 가중치와 활성값을 중앙값과 사분위 범위(IQR)로 정규화한 뒤 양자화했다. 자체 데이터셋에서 기본 정수 양자화보다 탐지 정확도가 높아졌고, 특히 4비트에서 개선 폭이 컸다.</p></section><div class="prose" lang="ko"><h2>4비트 탐지 정확도 36.84% → 78.20%</h2><p>MobileNetV1 SSD Lite에 IQR 정규화를 적용했을 때 4비트 모델의 정확도는 41.36%p 올랐다. 8비트 모델은 83.42%에서 84.28%로 0.86%p 올랐다.</p><h3>극단값의 영향을 줄이는 방법</h3><p>4비트로는 16개 값만 표현할 수 있어 극단값이 범위를 넓히면 중앙의 값들을 구분하기 어렵다. 각 값에서 중앙값을 빼고 가운데 50%의 폭인 IQR로 나눠 이 영향을 줄였다.</p></div><figure style="--figure-width:495px"><div class="chart"><h3>도로 장애물 탐지 정확도</h3><div class=""><span>FP32</span><b>83.21%</b>
         <div><i style="width:83.21%"></i></div></div><div class=""><span>기본 양자화 · W4A4</span><b>36.84%</b>
         <div><i style="width:36.84%"></i></div></div><div class="highlight"><span>IQR 정규화 · W4A4</span><b>78.20%</b>
         <div><i style="width:78.2%"></i></div></div></div><figcaption><span>그림 1.</span> W4A4는 가중치와 활성값을 각각 4비트로 표현한 조건이다.</figcaption></figure></div>
-      
-      <div class="actions end"><a class="pill small back" href="/publications/"><svg aria-hidden="true"><use href="#forward"/></svg> Back to Publications</a></div>
-      </article></div>
+      <div class="actions end"><a class="pill small back" href="/publications/"><svg aria-hidden="true"><use href="#forward"/></svg> Back to Publications</a></div></article></div>
     </main>
     <footer>
       <div class="wrap">

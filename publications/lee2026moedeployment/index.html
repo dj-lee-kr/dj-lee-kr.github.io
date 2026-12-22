@@ -13,13 +13,9 @@
     <meta property="og:image" content="https://dj-lee-kr.github.io/assets/img/dongjun_profile_nobg.png" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.web3forms.com; form-action https://api.web3forms.com; object-src 'none'; base-uri 'none'"/>
     <link rel="icon" href="/assets/img/logo_djlee_short.png" />
-    <link rel="stylesheet" href="/assets/portfolio/tokens.css?v=7985c4ef160d" />
-    <link rel="stylesheet" href="/assets/portfolio/style.css?v=7985c4ef160d" />
-    
-    
-    
-    
-  <script defer src="/assets/portfolio/site.js?v=7985c4ef160d"></script></head>
+    <link rel="stylesheet" href="/assets/portfolio/tokens.css?v=f11cb4bbf839" />
+    <link rel="stylesheet" href="/assets/portfolio/style.css?v=f11cb4bbf839" />
+  <script defer src="/assets/portfolio/site.js?v=f11cb4bbf839"></script></head>
   <body>
     <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
       <symbol id="copy" viewBox="0 0 24 24">
@@ -66,15 +62,12 @@
       <div id="inside" class="wrap inner"><article class="detail publication-detail">
       <div class="paper-trail"><a class="icon-link back" href="/publications/"><svg aria-hidden="true"><use href="#forward"/></svg> Publications</a><span class="meta">ICEIC · 2026</span><span class="presentation">Oral Presentation</span></div><h1 lang="en">Toward Efficient Deployment of Mixture of Experts Models: Quantization and Compression Analysis</h1>
       <div class="byline"><p><em>Dongjun Lee</em>, Jin Shin, and Hyun Kim</p><p><em>2026 International Conference on Electronics, Information, and Communication (ICEIC)</em> · Macao, China · January 20, 2026</p></div>
-        <div class="actions"><a class="pill small" href="/assets/pdf/publications/lee2026moedeployment-paper.pdf" target="_blank" rel="noopener" title="Open in a new tab">PDF <svg aria-hidden="true"><use href="#external"/></svg></a><a class="pill small" href="/assets/pdf/publications/lee2026moedeployment-slides.pdf" target="_blank" rel="noopener" title="Open in a new tab">Slides <svg aria-hidden="true"><use href="#external"/></svg></a><a class="pill small" href="https://ieeexplore.ieee.org/abstract/document/11386441" target="_blank" rel="noopener" title="Open in a new tab">Publisher <svg aria-hidden="true"><use href="#external"/></svg></a></div>
-      
+      <div class="actions"><a class="pill small" href="/assets/pdf/publications/lee2026moedeployment-paper.pdf" target="_blank" rel="noopener" title="Open in a new tab">PDF <svg aria-hidden="true"><use href="#external"/></svg></a><a class="pill small" href="/assets/pdf/publications/lee2026moedeployment-slides.pdf" target="_blank" rel="noopener" title="Open in a new tab">Slides <svg aria-hidden="true"><use href="#external"/></svg></a><a class="pill small" href="https://ieeexplore.ieee.org/abstract/document/11386441" target="_blank" rel="noopener" title="Open in a new tab">Publisher <svg aria-hidden="true"><use href="#external"/></svg></a></div>
       <div class="paper-body" lang="en"><section class="paper-summary prose"><h2>Summary</h2><p>Expert weights occupy 13.92 GB of the 14.28 GB Switch-Transformer Base-128 model. We compressed those weights to three possible values and compared two ways to encode them. Dictionary coding produced a slightly larger file than Huffman coding, but reconstructed the weights in less than a second before inference.</p></section><div class="prose" lang="en"><h2>From 14.28 GB to 1.19 GB</h2><p>The dictionary encoding took 0.72 seconds to unpack. Huffman coding saved a further 0.13 GB, but took 2,479 seconds to unpack in our implementation.</p><h3>How did quantization affect predictions?</h3><p>On WikiText-2, GPTQ reduced loss from 4.27 with simple rounding to 2.27 by compensating for quantization errors. The original FP16 model scored 1.97.</p></div><figure style="--figure-width:495px"><div class="chart"><h3>Switch-Transformer Base-128</h3><div class=""><span>FP16 baseline</span><b>14.28 GB</b>
         <div><i style="width:95.2%"></i></div></div><div class="highlight"><span>Ternary + dictionary</span><b>1.19 GB</b>
         <div><i style="width:7.933333333333334%"></i></div></div><div class=""><span>Ternary + Huffman</span><b>1.06 GB</b>
         <div><i style="width:7.066666666666666%"></i></div></div></div><figcaption><span>Figure 1.</span> Both encodings store the same ternary weights. The bars show total model size.</figcaption></figure></div>
-      
-      <div class="actions end"><a class="pill small back" href="/publications/"><svg aria-hidden="true"><use href="#forward"/></svg> Back to Publications</a></div>
-      </article></div>
+      <div class="actions end"><a class="pill small back" href="/publications/"><svg aria-hidden="true"><use href="#forward"/></svg> Back to Publications</a></div></article></div>
     </main>
     <footer>
       <div class="wrap">

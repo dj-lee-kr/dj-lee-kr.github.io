@@ -13,13 +13,9 @@
     <meta property="og:image" content="https://dj-lee-kr.github.io/assets/img/dongjun_profile_nobg.png" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.web3forms.com; form-action https://api.web3forms.com; object-src 'none'; base-uri 'none'"/>
     <link rel="icon" href="/assets/img/logo_djlee_short.png" />
-    <link rel="stylesheet" href="/assets/portfolio/tokens.css?v=7985c4ef160d" />
-    <link rel="stylesheet" href="/assets/portfolio/style.css?v=7985c4ef160d" />
-    
-    
-    
-    
-  <script defer src="/assets/portfolio/site.js?v=7985c4ef160d"></script></head>
+    <link rel="stylesheet" href="/assets/portfolio/tokens.css?v=f11cb4bbf839" />
+    <link rel="stylesheet" href="/assets/portfolio/style.css?v=f11cb4bbf839" />
+  <script defer src="/assets/portfolio/site.js?v=f11cb4bbf839"></script></head>
   <body>
     <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
       <symbol id="copy" viewBox="0 0 24 24">
@@ -66,13 +62,10 @@
       <div id="inside" class="wrap inner"><article class="detail publication-detail">
       <div class="paper-trail"><a class="icon-link back" href="/publications/"><svg aria-hidden="true"><use href="#forward"/></svg> Publications</a><span class="meta">KCS · 2025</span></div><h1 lang="en">Optimization Technique for MobileNet V1 SSD Lite Using Inter-Quartile Range-Based Outlier Detection</h1>
       <div class="byline"><p><em>Dongjun Lee</em>, Seungil Lee, and Hyun Kim</p><p><em>The 32nd Korean Conference on Semiconductors (KCS 2025)</em>, Feb 2025</p></div>
-        <div class="actions"><a class="pill small" href="/assets/pdf/publications/lee2025mobilenet-paper.pdf" target="_blank" rel="noopener" title="Open in a new tab">PDF <svg aria-hidden="true"><use href="#external"/></svg></a><a class="pill small" href="/assets/pdf/publications/lee2025mobilenet-slides.pdf" target="_blank" rel="noopener" title="Open in a new tab">Poster <svg aria-hidden="true"><use href="#external"/></svg></a></div>
-      
+      <div class="actions"><a class="pill small" href="/assets/pdf/publications/lee2025mobilenet-paper.pdf" target="_blank" rel="noopener" title="Open in a new tab">PDF <svg aria-hidden="true"><use href="#external"/></svg></a><a class="pill small" href="/assets/pdf/publications/lee2025mobilenet-slides.pdf" target="_blank" rel="noopener" title="Open in a new tab">Poster <svg aria-hidden="true"><use href="#external"/></svg></a></div>
       <div class="paper-body" lang="en"><section class="paper-summary prose"><h2>Summary</h2><p>A few extreme weights can stretch the range of a four-bit quantizer, leaving too few levels to distinguish most weights. We used the interquartile range to identify these outliers in MobileNetV1 SSD Lite. Keeping only the outliers in full precision recovered most of the detection accuracy lost to four-bit quantization.</p></section><div class="prose" lang="en"><h2>Keeping outliers in FP32 raised accuracy to 58.42%</h2><p>On our four-class dataset, accuracy was 40.94% with every weight at four bits. The mixed-precision detector came within 1.03 percentage points of the FP32 model’s 59.45%.</p><h3>Which weights stayed in FP32?</h3><p>We kept weights more than 1.5 interquartile ranges below the first quartile or above the third. The remaining weights used four bits and activations used eight.</p></div><figure style="--figure-width:385px"><button class="zoom" aria-label="Enlarge figure" popovertarget="figure-0"><img width="1281" height="1030" src="/assets/img/research/lee2025mobilenet.png" alt="The non-outlier interval extends 1.5 interquartile ranges below the first quartile and above the third quartile."><svg aria-hidden="true"><use href="#magnify"/></svg></button>
         <div class="enlarged" popover id="figure-0"><button popovertarget="figure-0" aria-label="Close"><img width="1281" height="1030" src="/assets/img/research/lee2025mobilenet.png" alt="The non-outlier interval extends 1.5 interquartile ranges below the first quartile and above the third quartile."><svg aria-hidden="true"><use href="#close"/></svg></button></div><figcaption><span>Figure 1.</span> The outer regions keep full precision. The middle region uses four bits per weight.</figcaption></figure></div>
-      
-      <div class="actions end"><a class="pill small back" href="/publications/"><svg aria-hidden="true"><use href="#forward"/></svg> Back to Publications</a><a class="pill small" href="/news/2025-kcs-outstanding-poster-award/" >KCS 2025 poster award <svg aria-hidden="true"><use href="#forward"/></svg></a></div>
-      </article></div>
+      <div class="actions end"><a class="pill small back" href="/publications/"><svg aria-hidden="true"><use href="#forward"/></svg> Back to Publications</a><a class="pill small" href="/news/2025-kcs-outstanding-poster-award/" >KCS 2025 poster award <svg aria-hidden="true"><use href="#forward"/></svg></a></div></article></div>
     </main>
     <footer>
       <div class="wrap">
