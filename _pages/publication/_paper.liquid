@@ -3,6 +3,9 @@
   <div class="note-byline">
     <p class="publication-detail-authors">{{ page.authors }}</p>
     <p class="content-detail-meta">{{ page.venue }}</p>
+    {% if page.presentation %}
+      <p class="content-detail-meta">{{ page.presentation }}</p>
+    {% endif %}
     {% if page.authors contains '<sup>*</sup>' %}
       <small>
         {%- if page.contribution %}* {{ page.contribution }}{% elsif page.language == 'ko' %}* 동등 기여{% else %}* Equal contribution{% endif -%}

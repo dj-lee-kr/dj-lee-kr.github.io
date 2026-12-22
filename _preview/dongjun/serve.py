@@ -7,7 +7,7 @@ HERE = Path(__file__).resolve().parent
 PORT = 8765
 ASSETS = HERE / "assets" if (HERE / "assets").is_dir() else HERE.parents[1] / "assets"
 FILES = {name: HERE / name for name in (
-    "index.html", "site.js", "field.js", "contact.js", "content.js", "style.css", "tokens.css"
+    "index.html", "views.js", "preview.js", "site.js", "field.js", "contact.js", "content.js", "style.css", "tokens.css"
 )}
 for folder, prefix, patterns in [
     (HERE, "", ["media/field-*.jpg", "media/arcs.png", "media/planes.png", "media/layers.png", "media/news-*.png"]),

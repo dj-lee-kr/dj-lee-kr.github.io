@@ -5,6 +5,10 @@ date: 2025-08-28
 permalink: /news/2025-nrf-research-grant/
 inline: false
 tag: Project
+card:
+  image: planes
+  keyword: NRF Research Grant
+  blurb: The NRF funded my work on multiplier-free AI hardware.
 summary: Selected for a new project under the 2025 Master's Student Research Encouragement Grant supported by the National Research Foundation of Korea✨
 related_posts: false
 facts:

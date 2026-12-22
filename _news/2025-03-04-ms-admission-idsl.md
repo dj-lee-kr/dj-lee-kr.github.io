@@ -5,6 +5,10 @@ date: 2025-03-04
 permalink: /news/2025-ms-admission-idsl/
 inline: false
 tag: Education
+card:
+  image: news-coil
+  keyword: Master’s at IDSL
+  blurb: I began my master’s at SeoulTech with Prof. Hyun Kim.
 summary: Started the master's program at SeoulTech and joined the Intelligent Digital Systems Design Laboratory (IDSL).
 related_posts: false
 facts:

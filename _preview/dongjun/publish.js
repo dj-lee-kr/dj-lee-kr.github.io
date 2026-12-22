@@ -3,7 +3,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const { execFileSync } = require("node:child_process");
-const portfolioViews = require("./site.js");
+const portfolioViews = require("./views.js");
 const site = path.resolve("_site");
 const portfolio = JSON.parse(execFileSync("python", [path.join(__dirname, "snapshot.py"), "--json"], { encoding: "utf8" }));
 const views = portfolioViews(portfolio, true);
@@ -20,16 +20,9 @@ fs.mkdirSync(path.join(assets, "media"), { recursive: true });
 for (const file of ["site.js", "field.js", "contact.js", "tokens.css", "style.css"]) {
   fs.copyFileSync(path.join(__dirname, file), path.join(assets, file));
 }
-for (const image of [
-  "field-wide.jpg",
-  "field-narrow.jpg",
-  "arcs.png",
-  "planes.png",
-  "layers.png",
-  "news-coil.png",
-  "news-fan.png",
-  "news-orbs.png",
-]) {
+const covers = portfolio.news.map((item) => (item.card?.image || "arcs") + ".png");
+for (const image of new Set(["field-wide.jpg", "field-narrow.jpg", ...covers])) {
+  if (!/^[a-z0-9-]+\.(png|jpg)$/.test(image)) throw new Error("Invalid media filename " + image);
   fs.copyFileSync(path.join(__dirname, "media", image), path.join(assets, "media", image));
 }
 
@@ -38,7 +31,7 @@ const pages = new Map();
 function writePage(route, section, title, description, body) {
   if (!/^\/(?:[a-z0-9-]+\/)*$/.test(route) || pages.has(route)) throw new Error("Invalid or duplicate route " + route);
   const canonical = base + route;
-  const active = section === "home" ? "/#about" : "/" + section + "/";
+  const active = section === "home" ? "#/about/" : `#/${section}/`;
   const metadata = `<title>${escape(title)}</title>
     <link rel="canonical" href="${canonical}" />
     <meta name="author" content="${escape(cv.name)}" />
@@ -51,22 +44,24 @@ function writePage(route, section, title, description, body) {
   const scripts = ["site.js"];
   if (section === "home") scripts.push("field.js");
   if (section === "contact") scripts.push("contact.js");
-  let header = head
+  const header = head
+    .replace("mast on-cover", section === "home" ? "mast on-cover" : "mast")
     .replace('<html lang="en">', '<html lang="en" data-published>')
     .replace(/<meta name="robots"[^>]*>\s*<title>.*?<\/title>/, () => metadata)
-    .replace(/<script defer src="[^"]+"><\/script>/g, "")
+    .replace(/\s*<script defer src="[^"]+"><\/script>/g, "")
     .replace("</head>", scripts.map((name) => `<script defer src="${prefix}${name}${version}"></script>`).join("\n") + "</head>")
     .replace(/href="(tokens|style)\.css"/g, `href="${prefix}$1.css${version}"`)
-    .replaceAll('href="#/about/"', 'href="/#about"')
-    .replaceAll('href="#/', 'href="/')
     .replace(`href="${active}"`, `href="${active}" aria-current="page"`);
-  if (section !== "home") header = header.replace("mast on-cover", "mast");
   const html = (header + body + tail)
     .replaceAll('href="#/about/"', 'href="/#about"')
     .replaceAll('href="#/', 'href="/')
     .replaceAll("../../assets/", "/assets/")
     .replaceAll('src="media/', `src="${prefix}media/`);
-  if (/127\.0\.0\.1|noindex|href="#\/|\{\{|<script defer src="content.js"/.test(html) || !html.includes('rel="canonical"')) {
+  if (
+    /127\.0\.0\.1|noindex|href="#\/|\{\{|src="(?:content|views|preview)\.js"/.test(html) ||
+    !html.includes('rel="canonical"') ||
+    !html.includes('aria-current="page"')
+  ) {
     throw new Error("Incomplete public page " + route);
   }
   const dir = path.join(site, route);

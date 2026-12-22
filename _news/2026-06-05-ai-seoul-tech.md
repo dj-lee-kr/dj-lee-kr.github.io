@@ -5,6 +5,10 @@ date: 2026-06-05
 permalink: /news/2026-ai-seoul-tech/
 inline: false
 tag: Scholarship
+card:
+  image: arcs
+  keyword: AI Seoul Tech
+  blurb: I received support to run compressed LLMs on FPGAs.
 summary: Selected as a master's researcher for the 2026 AI Seoul Tech Research Support Program supported by the Seoul Future Foundation🥳
 related_posts: false
 facts:

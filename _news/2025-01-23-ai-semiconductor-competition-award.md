@@ -5,6 +5,10 @@ date: 2025-01-23
 permalink: /news/2024-ai-semiconductor-competition-award/
 inline: false
 tag: Award
+card:
+  image: news-orbs
+  keyword: AI Semiconductor
+  blurb: Our deepfake detector won the Excellence Award.
 summary: Received the Excellence Award (President's Award) at the 2024 AI Semiconductor Idea/Design Competition🏆
 related_posts: false
 figures:

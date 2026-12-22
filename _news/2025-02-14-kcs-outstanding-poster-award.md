@@ -5,6 +5,10 @@ date: 2025-02-14
 permalink: /news/2025-kcs-outstanding-poster-award/
 inline: false
 tag: Award
+card:
+  image: news-fan
+  keyword: KCS 2025 Poster
+  blurb: I won a poster award for 4‑bit object detection.
 summary: Received the On-site Outstanding Poster Award at the 32nd Korean Conference on Semiconductors (KCS 2025)🏆
 related_posts: false
 figures:

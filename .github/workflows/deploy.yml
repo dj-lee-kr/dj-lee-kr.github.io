@@ -103,8 +103,10 @@ jobs:
         run: |
           npm install -g purgecss
           purgecss -c purgecss.config.js
-      - name: Render portfolio pages
-        run: node _preview/dongjun/publish.js
+      - name: Verify and render portfolio pages
+        run: |
+          node --test test/portfolio.test.js
+          node _preview/dongjun/publish.js
       - name: Deploy 🚀
         if: github.event_name != 'pull_request'
         uses: JamesIves/github-pages-deploy-action@v4

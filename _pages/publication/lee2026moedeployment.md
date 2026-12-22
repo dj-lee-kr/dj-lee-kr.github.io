@@ -4,8 +4,9 @@ title: "Toward Efficient Deployment of Mixture of Experts Models: Quantization a
 permalink: /publications/lee2026moedeployment/
 nav: false
 tag: ICEIC
+presentation: Oral Presentation
 authors: <em>Dongjun Lee</em>, Jin Shin, and Hyun Kim
-venue: <em>2026 International Conference on Electronics, Information, and Communication (ICEIC)</em> · Oral presentation · Macao, China · January 20, 2026
+venue: <em>2026 International Conference on Electronics, Information, and Communication (ICEIC)</em> · Macao, China · January 20, 2026
 resources:
   PDF: /assets/pdf/publications/lee2026moedeployment-paper.pdf
   Slides: /assets/pdf/publications/lee2026moedeployment-slides.pdf
